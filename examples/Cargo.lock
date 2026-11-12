@@ -213,6 +213,7 @@ dependencies = [
  "cortex-m-rt",
  "defmt",
  "defmt-rtt",
+ "nb 1.1.0",
  "panic-halt",
  "snr8503-pac",
  "snr8503x-hal",
@@ -224,7 +225,7 @@ version = "0.1.0"
 dependencies = [
  "cortex-m",
  "cortex-m-rt",
- "defmt",
+ "nb 1.1.0",
  "snr8503-pac",
 ]
 

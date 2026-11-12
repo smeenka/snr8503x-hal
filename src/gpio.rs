@@ -1,4 +1,4 @@
-use snr8503_pac::{gpio0, exti};
+use snr8503_pac::{gpio0, gpio1, exti};
 
 use core::default::Default;
 use core::derive;
@@ -58,12 +58,28 @@ impl Default for InitStruct {
     }
 }
 
+pub fn init_serial_tx(port: &gpio1::RegisterBlock) {
+    // switch gio 1.6 to ouptut (serial tx)
+    // Disable Input (PIE &= ~BIT)
+    port.gpio_poe().modify(|r, w| unsafe { w.bits(r.bits() & !0x80) });
+    // Enable Output (POE |= BIT)
+    port.gpio_pie().modify(|r, w| unsafe { w.bits(r.bits() | 0x80 ) });
+
+    // Enable Output (POE |= BIT)
+    port.gpio_poe().modify(|r, w| unsafe { w.bits(r.bits() | 0x40 ) });
+    port.gpio_pie().modify(|r, w| unsafe { w.bits(r.bits() & !(0x40)) });
+
+
+    port.gpio_f7654().modify(|r, w| unsafe { w.bits(r.bits() | 0x4400) });
+}
+
+
 pub fn init(port: &gpio0::RegisterBlock, config: &InitStruct) {
     let mut pinpos: u32;
     let mut pos: u32;
     let mut currentpin: u32;
 
-    for i in 0..16 {
+    for i in 0..16 { 
         pinpos = i;
         pos = 1 << pinpos;
         currentpin = (config.pin as u32) & pos;

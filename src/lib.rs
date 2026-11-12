@@ -1,3 +1,6 @@
 #![no_std]
 pub mod gpio;
 pub mod delay;
+pub mod serial;
+
+pub const SYSTEM_FREQ:u32 = 48_000_000;

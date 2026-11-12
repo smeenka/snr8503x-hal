@@ -196,6 +196,7 @@ dependencies = [
  "cortex-m",
  "cortex-m-rt",
  "defmt",
+ "nb 1.1.0",
  "snr8503-pac",
 ]
 

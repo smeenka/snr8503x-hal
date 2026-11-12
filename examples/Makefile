@@ -5,7 +5,7 @@
 # Build directories
 # -----------------------------------------------------------------------------
 BUILD_DIR := target
-BINARY   := blinky
+BINARY   := serial_polling
 
 # -----------------------------------------------------------------------------
 # Flashing (OpenOCD)
@@ -39,7 +39,7 @@ BUILD_DIR         := target
 # -----------------------------------------------------------------------------
 .PHONY: restore verify erase backup gdbserver help dirs
 
-$(BUILD_DIR)/$(BINARY).hex: src/bin/$(BINARY).rs
+$(BUILD_DIR)/$(BINARY).hex: FORCE
 	cargo build   --release   --bin $(BINARY)
 	cargo objcopy --release  --bin $(BINARY) -- -O ihex $(BUILD_DIR)/$(BINARY).hex
 
@@ -90,3 +90,8 @@ help:
 	@echo "make gdbserver  - start OpenOCD (GDB :3333, telnet :4444) without programming"
 
 -include $(DEPS)
+
+blinky: flash
+	@echo "Building and flashing binary blinky"
+	BINARY=blinky
+	

@@ -47,10 +47,10 @@ fn system_init(peripherals: &pac::Peripherals) {
 
 fn multiplex_nrst(peripherals: &pac::Peripherals) {
     // nRST 复用为 P0.0
-
+    // enable NRSET as gpio, but keep the SWD 
     // SYS_PROTECT = 0x7a83;
     peripherals.misc.sys_wr_protect().write(|w| unsafe { w.bits(0x7a83) });
-    peripherals.misc.sys_io_cfg().write(|w|unsafe {w.bits(0x20)});
+    peripherals.misc.sys_io_cfg().write(|w|unsafe {w.bits(0x60)});
     peripherals.misc.sys_wr_protect().write(|w| unsafe { w.bits(0x0) });
 }
 
@@ -75,7 +75,7 @@ fn main() -> ! {
 
     // Configure P0.0 as Output
     let mut gpio_config = gpio::InitStruct::default();
-    gpio_config.pin = 0x200; // P0.0
+    gpio_config.pin = 0x201; // P0.0
     gpio_config.mode = gpio::Mode::Output;
     gpio::init(&peripherals.gpio0, &gpio_config);
 
@@ -87,13 +87,13 @@ fn main() -> ! {
         count +=1;
         for _i in 0..4 { 
         // application logic
-            gpio::set_bits(&peripherals.gpio0,0x200);
+            gpio::set_bits(&peripherals.gpio0,0x201);
             delay.delay_ms(100); // 1s
 
-            gpio::reset_bits(&peripherals.gpio0, 0x200);
+            gpio::reset_bits(&peripherals.gpio0, 0x201);
             delay.delay_ms(200); 
         }// 1s
-        gpio::reset_bits(&peripherals.gpio0, 0x200);
+        gpio::reset_bits(&peripherals.gpio0, 0x201);
         delay.delay_ms(1000); 
     }
 }
