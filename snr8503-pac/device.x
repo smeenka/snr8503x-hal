@@ -11,4 +11,3 @@ PROVIDE(CMP_IRQn = DefaultHandler);
 PROVIDE(ADC_IRQn = DefaultHandler);
 PROVIDE(DMA_IRQn = DefaultHandler);
 PROVIDE(WAKE_IRQn = DefaultHandler);
-

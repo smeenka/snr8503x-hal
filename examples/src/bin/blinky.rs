@@ -5,54 +5,13 @@
 use panic_halt as _;
 use core::default::Default;
 use defmt::info;
-use defmt_rtt as _; // wires up RTT as the transport for defmt
+//use defmt_rtt as _; // wires up RTT as the transport for defmt
+use rtt_target::{rprintln, rtt_init_default};
 use snr8503x_hal::gpio;
 use snr8503x_hal::delay;
-
+use snr8503x_hal::system::System;
 use cortex_m_rt::entry;
 use snr8503_pac as pac;
-
-/// Initializes the system clock to 96MHz
-fn clock_init(peripherals: &pac::Peripherals) {
-    // delay_init(96);            /* 延时函数初始化主频96MHz*/
-    // In Rust we typically rely on cortex-m::delay or a timer. 
-    // Since we don't have the implementation of delay_init, we skip it or assume standard usage.
-    // The delay_init call logic has been moved to main() using delay::Delay::new
-    
-    // SYS_WR_PROTECT = 0x7a83;   /* 解除系统寄存器写保护 */
-    peripherals.misc.sys_wr_protect().write(|w| unsafe { w.bits(0x7a83) });
-
-    // SYS_AFE_REG0 |= BIT15;     /* BIT15:PLLPDN */
-    // BIT15 = 1 << 15
-    peripherals.misc.sys_afe_reg0().modify(|r, w| unsafe { w.bits(r.bits() | (1 << 15)) });
-
-    // SoftDelay(100);            /* 延时100us,等待PLL稳定*/
-    // Assuming a conservative cycle count for ~100us before PLL is locked.
-    // If running at internal oscillator (e.g. 8-16MHz), 10000 cycles is > 100us.
-    // We don't have the delay instance here yet, so we use asm delay.
-    cortex_m::asm::delay(10000);
-
-    // SYS_CLK_CFG |= 0x000001ff; /* BIT8:0: CLK_HS,1:PLL  | BIT[7:0]CLK_DIV  | 1ff对应96M时钟 */
-    // 0x1ff = 0b1_1111_1111
-    peripherals.misc.sys_clk_cfg().modify(|r, w| unsafe { w.bits(r.bits() | 0x000001ff) });
-
-    // SYS_SoftResetModule(0xfff);/* 复位所有外设寄存器 */
-    peripherals.misc.sys_sft_rst().write(|w| unsafe { w.bits(0xfff) });
-}
-
-/// System initialization function
-fn system_init(peripherals: &pac::Peripherals) {
-    clock_init(peripherals); /* 时钟初始化 */
-}
-
-fn multiplex_nrst(peripherals: &pac::Peripherals) {
-    // nRST 复用为 P0.0
-    // enable NRSET as gpio, but keep the SWD 
-    // SYS_PROTECT = 0x7a83;
-    peripherals.misc.sys_wr_protect().write(|w| unsafe { w.bits(0x7a83) });
-    peripherals.misc.sys_io_cfg().write(|w|unsafe {w.bits(0x60)});
-    peripherals.misc.sys_wr_protect().write(|w| unsafe { w.bits(0x0) });
-}
 
 // Use `main` as the entry point of this application, which may not return.
 #[entry]
@@ -60,18 +19,16 @@ fn main() -> ! {
     // initialization
     let peripherals = pac::Peripherals::take().unwrap();
     let core_peripherals = cortex_m::Peripherals::take().unwrap();
+    System::init_system(&peripherals);
 
-    system_init(&peripherals);
-    multiplex_nrst(&peripherals);
-    info!("Starting blinky");
-    // Enable GPIO clock (Bit 7)
-    peripherals.misc.sys_clk_fen().modify(|r, w| unsafe { w.bits(r.bits() | (1 << 7)) });
+    let channels = rtt_init_default!();
+    rtt_target::set_print_channel(channels.up.0);
+    rprintln!("blinky");
 
-    // Initialize Delay (96MHz system clock)
+    // Initialize Delay (48MHz system clock)
     let mut delay = delay::Delay::new(core_peripherals.SYST, 48_000_000);
     // be sure to wait a few  seconds before the reset pin is configured as gpio output
-    // only during the first 2 seconds after powerup the chip can be reflashed!
-    delay.delay_ms(2000); 
+    delay.delay_ms(1000); 
 
     // Configure P0.0 as Output
     let mut gpio_config = gpio::InitStruct::default();
@@ -79,11 +36,11 @@ fn main() -> ! {
     gpio_config.mode = gpio::Mode::Output;
     gpio::init(&peripherals.gpio0, &gpio_config);
 
-    info!("Read for the loop");
+    rprintln!("Ready for takeoff");
     let mut count = 0;
 
     loop {
-        info!("Set led:{}", count);
+        rprintln!("Set led:{}", count);
         count +=1;
         for _i in 0..4 { 
         // application logic

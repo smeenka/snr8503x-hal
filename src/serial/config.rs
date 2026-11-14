@@ -1,6 +1,3 @@
-use core::pin::Pin;
-
-
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Clone, Debug, PartialEq)]
 #[repr(u32)]

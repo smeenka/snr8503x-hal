@@ -6,7 +6,6 @@ use crate::serial::PinSelect::{P0_78, P1_67};
 use crate::serial::{Config, InvalidConfig};
 use crate::SYSTEM_FREQ;
 use core::fmt;
-use core::marker::PhantomData;
 use nb::block;
 
 /// Serial error

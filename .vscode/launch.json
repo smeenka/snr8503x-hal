@@ -1,0 +1,42 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "cortex-debug.gdbPath": "${command:embeddedBuildTools.getGdbPath()}",
+    "configurations": [
+
+   {
+            "name": "Debug Rust with OpenOcd",
+            "request": "launch",
+            "type": "cortex-debug",
+            "cwd": "${workspaceRoot}",
+            "executable": "${workspaceFolder}/examples/target/thumbv6m-none-eabi/release/rtic_blinky",
+            "svdFile": "${workspaceFolder}/snr8503-pac/svd/snr8503x.svd",
+            "servertype": "openocd",
+            "configFiles": ["${workspaceFolder}/examples/openocd/interface/cmsis-dap.cfg",
+                    "${workspaceFolder}/examples/openocd/target/snr8503x.cfg"],
+            "preLaunchCommands": [
+                "monitor init",
+                "monitor reset init",
+                "monitor halt",
+            ],
+            "postLaunchCommands": ["continue"], // Don't stop before at the first line
+            "rttConfig": {
+            "enabled": true,
+                "address": "auto",
+                "decoders": [
+                {
+                    "label": "terminal",
+                    "port": 0,
+                    "type": "console"
+                },
+                {
+                    "label": "defmt",
+                    "port": 1,
+                    "type": "console"
+                }
+            ]}
+        }
+    ]
+}

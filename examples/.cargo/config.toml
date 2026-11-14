@@ -7,7 +7,7 @@ target = "thumbv6m-none-eabi"
 
 [target.thumbv6m-none-eabi]
 rustflags = [
-  "-C", "link-args=-Tlink.x"  # -Map=build.map link.x is provided by cortex-m-rt
+  "-C", "link-args=-Tlink.x -g -Map=build.map" # link.x is provided by cortex-m-rt
 ]
 
 
