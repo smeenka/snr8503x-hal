@@ -1,0 +1,402 @@
+     VMA      LMA     Size Align Out     In      Symbol
+       0        0        0     1 PROVIDE(NonMaskableInt = DefaultHandler)
+       0        0        0     1 PROVIDE(SVCall = DefaultHandler)
+       0        0        0     1 PROVIDE(PendSV = DefaultHandler)
+       0        0        0     1 PROVIDE(HardFault = HardFault_)
+       0        0        0     1 PROVIDE(__pre_init = DefaultPreInit)
+       0        0        0     1 PROVIDE(_ram_end = ORIGIN(RAM) + LENGTH(RAM))
+       0        0        0     1 PROVIDE(_stack_start = _ram_end)
+       0        0       74     4 .vector_table
+       0        0        0     1         __vector_table = .
+       0        0        4     1         LONG(_stack_start & 0xFFFFFFF8)
+       4        4        4     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.vector_table.reset_vector)
+       4        4        4     1                 __RESET_VECTOR
+       8        8        0     1         __exceptions = .
+       8        8       38     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.vector_table.exceptions)
+       8        8       38     1                 __EXCEPTIONS
+      40       40        0     1         __eexceptions = .
+      40       40       34     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.vector_table.interrupts)
+      40       40       34     1                 __INTERRUPTS
+      74       74        0     1 PROVIDE(_stext = ALIGN(ADDR(.vector_table) + SIZEOF(.vector_table), ALIGNOF(.text)))
+      78       78     1c2c     8 .text
+      78       78        0     1         __stext = .
+      78       78       3c     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.Reset)
+      78       78        0     1                 $t
+      79       79       28     1                 Reset
+      a0       a0        0     1                 $d
+      b4       b4       38     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text.unlikely.DefaultHandler)
+      b4       b4        0     1                 $t
+      b5       b5       38     1                 DefaultHandler
+      d8       d8        0     1                 $d
+      ec       ec      1c0     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text.SPI_IRQn)
+      ec       ec        0     1                 $t
+      ed       ed      1c0     1                 SPI_IRQn
+     294      294        0     1                 $d
+     2ac      2ac       7c     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text.SysTick)
+     2ac      2ac        0     1                 $t
+     2ad      2ad       7c     1                 SysTick
+     320      320        0     1                 $d
+     328      328       b8     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text.UART_IRQn)
+     328      328        0     1                 $t
+     329      329       b8     1                 UART_IRQn
+     3d8      3d8        0     1                 $d
+     3e0      3e0       58     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RINvNtCscYSsXGgWUvt_4core3ptr9drop_glueINtNtCs1txBAnqZ147_9rtic_time11timer_queue5DelayNtNtCscDMvzoUkyOQ_15rtic_monotonics7systick14SystickBackendEECs55XPbaccAkL_15rtic_serial_int)
+     3e0      3e0        0     1                 $t
+     3e1      3e1       58     1                 core::ptr::drop_glue::<rtic_time::timer_queue::Delay<rtic_monotonics::systick::SystickBackend>>
+     438      438       1c     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RINvNtCscYSsXGgWUvt_4core3ptr9drop_glueNCNvXNtNtCs1txBAnqZ147_9rtic_time9monotonic27timer_queue_based_monotonicNtCs55XPbaccAkL_15rtic_serial_int4MonoNtBK_8Timebase11delay_until0EB1N_)
+     438      438        0     1                 $t
+     439      439       1c     1                 core::ptr::drop_glue::<<rtic_serial_int::Mono as rtic_time::Timebase>::delay_until::{closure#0}>
+     450      450        0     1                 $d
+     458      458      2c0     8         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RINvNvNtCs55XPbaccAkL_15rtic_serial_int3app4main21___rtic_init_resourcesNCB2_0EB6_)
+     458      458        0     1                 $t
+     459      459      2c0     1                 rtic_serial_int::app::main::__rtic_init_resources::<rtic_serial_int::app::main::{closure#0}>
+     6ac      6ac        0     1                 $d
+     718      718       68     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNCNvXNtNtCs1txBAnqZ147_9rtic_time9monotonic27timer_queue_based_monotonicNtCs55XPbaccAkL_15rtic_serial_int4MonoNtB8_8Timebase11delay_until0B1b_)
+     718      718        0     1                 $t
+     719      719       68     1                 <rtic_serial_int::Mono as rtic_time::Timebase>::delay_until::{closure#0}
+     778      778        0     1                 $d
+     780      780       fa     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvMs1_NtCsiSnoQqN8Etk_9rtic_sync7channelINtB5_7ChannelhKj19_E16return_free_slotCs55XPbaccAkL_15rtic_serial_int)
+     780      780        0     1                 $t
+     781      781       fa     1                 <rtic_sync::channel::Channel<u8, 25>>::return_free_slot
+     87a      87a       22     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvMs2_CsbX08gIbipLk_15portable_atomicNtB5_10AtomicBool16compare_exchange)
+     87a      87a        0     1                 $t
+     87b      87b       22     1                 <portable_atomic::AtomicBool>::compare_exchange
+     89c      89c       10     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvMs2_CsbX08gIbipLk_15portable_atomicNtB5_10AtomicBool4load)
+     89c      89c        0     1                 $t
+     89d      89d       10     1                 <portable_atomic::AtomicBool>::load
+     8ac      8ac       30     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvMs2_NtCs1txBAnqZ147_9rtic_time11timer_queueINtB5_10TimerQueueNtNtCscDMvzoUkyOQ_15rtic_monotonics7systick14SystickBackendE11delay_untilCs55XPbaccAkL_15rtic_serial_int)
+     8ac      8ac        0     1                 $t
+     8ad      8ad       30     1                 <rtic_time::timer_queue::TimerQueue<rtic_monotonics::systick::SystickBackend>>::delay_until
+     8d0      8d0        0     1                 $d
+     8dc      8dc       16     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvMs9_CsbX08gIbipLk_15portable_atomicINtB5_9AtomicPtrINtNtCsPuPtszvsH5_11rtic_common10wait_queue4LinkTNtNtNtCscYSsXGgWUvt_4core4task4wake5WakerNtNtCsiSnoQqN8Etk_9rtic_sync7channel7SlotPtrEEE4loadCs55XPbaccAkL_15rtic_serial_int)
+     8dc      8dc        0     1                 $t
+     8dd      8dd       16     1                 <portable_atomic::AtomicPtr<rtic_common::wait_queue::Link<(core::task::wake::Waker, rtic_sync::channel::SlotPtr)>>>::load
+     8f2      8f2       16     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvMsI_NtNtCsbX08gIbipLk_15portable_atomic3imp9interruptNtB5_8AtomicU84load)
+     8f2      8f2        0     1                 $t
+     8f3      8f3       16     1                 <portable_atomic::imp::interrupt::AtomicU8>::load
+     908      908       18     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvMsI_NtNtCsbX08gIbipLk_15portable_atomic3imp9interruptNtB5_8AtomicU85store)
+     908      908        0     1                 $t
+     909      909       18     1                 <portable_atomic::imp::interrupt::AtomicU8>::store
+     920      920       20     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvMs_NtCsfNZoWKwFpnQ_8heapless5dequeINtB4_10DequeInnerhINtNtNtB6_3vec7storage15VecStorageInnerAINtNtNtCscYSsXGgWUvt_4core3mem12maybe_uninit11MaybeUninithEj19_EE19push_back_uncheckedCs55XPbaccAkL_15rtic_serial_int)
+     920      920        0     1                 $t
+     921      921       20     1                 <heapless::deque::DequeInner<u8, heapless::vec::storage::VecStorageInner<[core::mem::maybe_uninit::MaybeUninit<u8>; 25]>>>::push_back_unchecked
+     940      940       2c     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvMs_NtCsfNZoWKwFpnQ_8heapless5dequeINtB4_10DequeInnerhINtNtNtB6_3vec7storage15VecStorageInnerAINtNtNtCscYSsXGgWUvt_4core3mem12maybe_uninit11MaybeUninithEj19_EE9pop_frontCs55XPbaccAkL_15rtic_serial_int)
+     940      940        0     1                 $t
+     941      941       2c     1                 <heapless::deque::DequeInner<u8, heapless::vec::storage::VecStorageInner<[core::mem::maybe_uninit::MaybeUninit<u8>; 25]>>>::pop_front
+     96c      96c       c0     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvNtCs55XPbaccAkL_15rtic_serial_int3app39___rtic_internal_async_0_prio_dispatcher)
+     96c      96c        0     1                 $t
+     96d      96d       c0     1                 rtic_serial_int::app::__rtic_internal_async_0_prio_dispatcher
+     a18      a18        0     1                 $d
+     a2c      a2c       a8     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvXs3_NtCs1txBAnqZ147_9rtic_time11timer_queueINtB5_5DelayNtNtCscDMvzoUkyOQ_15rtic_monotonics7systick14SystickBackendENtNtNtCscYSsXGgWUvt_4core6future6future6Future4pollCs55XPbaccAkL_15rtic_serial_int)
+     a2c      a2c        0     1                 $t
+     a2d      a2d       a8     1                 <rtic_time::timer_queue::Delay<rtic_monotonics::systick::SystickBackend> as core::future::future::Future>::poll
+     ad0      ad0        0     1                 $d
+     ad4      ad4       1c     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvYNCNCNvNtCs55XPbaccAkL_15rtic_serial_int3app8SPI_IRQn00INtNtNtCscYSsXGgWUvt_4core3ops8function6FnOnceuE9call_onceBa_)
+     ad4      ad4        0     1                 $t
+     ad5      ad5       1c     1                 <rtic_serial_int::app::SPI_IRQn::{closure#0}::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+     ae8      ae8        0     1                 $d
+     af0      af0       14     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvYNCNvNtCs55XPbaccAkL_15rtic_serial_int3app39___rtic_internal_async_0_prio_dispatcher0INtNtNtCscYSsXGgWUvt_4core3ops8function6FnOnceuE9call_onceB8_)
+     af0      af0        0     1                 $t
+     af1      af1       14     1                 <rtic_serial_int::app::__rtic_internal_async_0_prio_dispatcher::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+     b00      b00        0     1                 $d
+     b04      b04       40     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text.main)
+     b04      b04        0     1                 $t
+     b05      b05       40     1                 main
+     b3c      b3c        0     1                 $d
+     b44      b44       10     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvXs1i_NtCscYSsXGgWUvt_4core3fmtReNtB6_7Display3fmtB8_)
+     b44      b44        0     1                 $t
+     b45      b45       10     1                 <&str as core::fmt::Display>::fmt
+     b54      b54       1a     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text.unlikely._RNvNtCscYSsXGgWUvt_4core9panicking9panic_fmt)
+     b54      b54        0     1                 $t
+     b55      b55       1a     1                 core::panicking::panic_fmt
+     b70      b70      148     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvNtCscYSsXGgWUvt_4core3fmt5write)
+     b70      b70        0     1                 $t
+     b71      b71      148     1                 core::fmt::write
+     cb4      cb4        0     1                 $d
+     cb8      cb8      29c     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvMsa_NtCscYSsXGgWUvt_4core3fmtNtB5_9Formatter3pad)
+     cb8      cb8        0     1                 $t
+     cb9      cb9      29c     1                 <core::fmt::Formatter>::pad
+     ec0      ec0        0     1                 $d
+     ec4      ec4        0     1                 $t
+     f40      f40        0     1                 $d
+     f54      f54      178     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvMsa_NtCscYSsXGgWUvt_4core3fmtNtB5_9Formatter12pad_integral)
+     f54      f54        0     1                 $t
+     f55      f55      178     1                 <core::fmt::Formatter>::pad_integral
+     fbc      fbc        0     1                 $d
+     fc0      fc0        0     1                 $t
+    10c0     10c0        0     1                 $d
+    10cc     10cc       3a     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvNvMsa_NtCscYSsXGgWUvt_4core3fmtNtB7_9Formatter12pad_integral12write_prefix)
+    10cc     10cc        0     1                 $t
+    10cd     10cd       3a     1                 <core::fmt::Formatter>::pad_integral::write_prefix
+    1106     1106        c     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text.unlikely._RNvNtCscYSsXGgWUvt_4core9panicking5panic)
+    1106     1106        0     1                 $t
+    1107     1107        c     1                 core::panicking::panic
+    1114     1114       ec     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvXs8_NtNtNtCscYSsXGgWUvt_4core3fmt3num3impmNtB9_7Display3fmt)
+    1114     1114        0     1                 $t
+    1115     1115       ec     1                 <u32 as core::fmt::Display>::fmt
+    11f0     11f0        0     1                 $d
+    1200     1200       20     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text.unlikely._RNvNtCscYSsXGgWUvt_4core4cell22panic_already_borrowed)
+    1200     1200        0     1                 $t
+    1201     1201       20     1                 core::cell::panic_already_borrowed
+    1218     1218        0     1                 $d
+    1220     1220       14     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvXsr_NtCscYSsXGgWUvt_4core4cellNtB5_14BorrowMutErrorNtNtB7_3fmt7Display3fmt)
+    1220     1220        0     1                 $t
+    1221     1221       14     1                 <core::cell::BorrowMutError as core::fmt::Display>::fmt
+    1230     1230        0     1                 $d
+    1234     1234       14     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text.unlikely._RNvNtNtCscYSsXGgWUvt_4core9panicking11panic_const28panic_const_async_fn_resumed)
+    1234     1234        0     1                 $t
+    1235     1235       14     1                 core::panicking::panic_const::panic_const_async_fn_resumed
+    1244     1244        0     1                 $d
+    1248     1248       d4     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvXs4_NtNtNtCscYSsXGgWUvt_4core3fmt3num3impsNtB9_7Display3fmt)
+    1248     1248        0     1                 $t
+    1249     1249       d4     1                 <i16 as core::fmt::Display>::fmt
+    130c     130c        0     1                 $d
+    131c     131c        6     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text.DefaultPreInit)
+    131c     131c        0     1                 $t
+    131d     131d        6     1                 DefaultPreInit
+    131d     131d        6     1                 rtt_init_must_not_be_called_multiple_times
+    131d     131d        6     1                 __defmt_default_timestamp
+    1324     1324       90     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvXs1i_NtCscYSsXGgWUvt_4core3fmtRNtNtNtB8_5panic10panic_info9PanicInfoNtB6_7Display3fmtCsiXb7TMa4fPe_16panic_rtt_target)
+    1324     1324        0     1                 $t
+    1325     1325       90     1                 <&core::panic::panic_info::PanicInfo as core::fmt::Display>::fmt
+    13a0     13a0        0     1                 $d
+    13b4     13b4        c     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvCsaS0kMgGQ6Nj_7___rustc17rust_begin_unwind)
+    13b4     13b4        0     1                 $t
+    13b5     13b5        c     1                 __rustc::rust_begin_unwind
+    13c0     13c0        e     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RINvCseTSRFqbZYyW_16critical_section4withzNCNvCsiXb7TMa4fPe_16panic_rtt_target5panic0EBI_)
+    13c0     13c0        0     1                 $t
+    13c1     13c1        e     1                 critical_section::with::<!, panic_rtt_target::panic::{closure#0}>
+    13d0     13d0       80     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNCNvCsiXb7TMa4fPe_16panic_rtt_target5panic0B3_)
+    13d0     13d0        0     1                 $t
+    13d1     13d1       80     1                 panic_rtt_target::panic::{closure#0}
+    1440     1440        0     1                 $d
+    1450     1450       10     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvNtNtCskBHkf9SB6id_4rtic6export8executor11waker_clone)
+    1450     1450        0     1                 $t
+    1451     1451       10     1                 rtic::export::executor::waker_clone
+    145c     145c        0     1                 $d
+    1460     1460        8     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvNtNtCskBHkf9SB6id_4rtic6export8executor10waker_wake)
+    1460     1460        0     1                 $t
+    1461     1461        8     1                 rtic::export::executor::waker_wake
+    1468     1468        6     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvNtNtCskBHkf9SB6id_4rtic6export8executor10waker_drop)
+    1468     1468        0     1                 $t
+    1469     1469        6     1                 rtic::export::executor::waker_drop
+    1470     1470       20     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvMsM_CsbX08gIbipLk_15portable_atomicNtB5_9AtomicU329fetch_add)
+    1470     1470        0     1                 $t
+    1471     1471       20     1                 <portable_atomic::AtomicU32>::fetch_add
+    148c     148c        0     1                 $d
+    1490     1490       2c     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvXs_NtCscDMvzoUkyOQ_15rtic_monotonics7systickNtB4_14SystickBackendNtNtNtCs1txBAnqZ147_9rtic_time11timer_queue7backend17TimerQueueBackend3now)
+    1490     1490        0     1                 $t
+    1491     1491       2c     1                 <rtic_monotonics::systick::SystickBackend as rtic_time::timer_queue::backend::TimerQueueBackend>::now
+    14b4     14b4        0     1                 $d
+    14bc     14bc       52     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvMs_NtCs9csPALq7qKU_10rtt_target3rttNtB4_10RttChannel13read_pointers)
+    14bc     14bc        0     1                 $t
+    14bd     14bd       52     1                 <rtt_target::rtt::RttChannel>::read_pointers
+    150e     150e       1e     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvMs0_NtCs9csPALq7qKU_10rtt_target3rttNtB5_9RttWriter5write)
+    150e     150e        0     1                 $t
+    150f     150f       1e     1                 <rtt_target::rtt::RttWriter>::write
+    152c     152c       22     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvMs0_NtCs9csPALq7qKU_10rtt_target3rttNtB5_9RttWriter11commit_impl)
+    152c     152c        0     1                 $t
+    152d     152d       22     1                 <rtt_target::rtt::RttWriter>::commit_impl
+    1550     1550       18     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvMs_NtCs9csPALq7qKU_10rtt_target3rttNtB4_10RttChannel4mode)
+    1550     1550        0     1                 $t
+    1551     1551       18     1                 <rtt_target::rtt::RttChannel>::mode
+    1564     1564        0     1                 $d
+    1568     1568       b8     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvMs0_NtCs9csPALq7qKU_10rtt_target3rttNtB5_9RttWriter15write_with_mode)
+    1568     1568        0     1                 $t
+    1569     1569       b8     1                 <rtt_target::rtt::RttWriter>::write_with_mode
+    1620     1620       1c     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvMs_NtCseTSRFqbZYyW_16critical_section5mutexINtB4_5MutexINtNtCscYSsXGgWUvt_4core4cell7RefCellINtNtBZ_6option6OptionNtCs9csPALq7qKU_10rtt_target15TerminalChannelEEE14borrow_ref_mutB1T_)
+    1620     1620        0     1                 $t
+    1621     1621       1c     1                 <critical_section::mutex::Mutex<core::cell::RefCell<core::option::Option<rtt_target::TerminalChannel>>>>::borrow_ref_mut
+    1638     1638        0     1                 $d
+    163c     163c       64     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvMs4_Cs9csPALq7qKU_10rtt_targetNtB5_15TerminalChannel5write)
+    163c     163c        0     1                 $t
+    163d     163d       64     1                 <rtt_target::TerminalChannel>::write
+    169c     169c        0     1                 $d
+    16a0     16a0       14     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvYNtCs9csPALq7qKU_10rtt_target14TerminalWriterNtNtCscYSsXGgWUvt_4core3fmt5Write9write_fmtB4_)
+    16a0     16a0        0     1                 $t
+    16a1     16a1       14     1                 <rtt_target::TerminalWriter as core::fmt::Write>::write_fmt
+    16b0     16b0        0     1                 $d
+    16b4     16b4       18     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RINvNtCscYSsXGgWUvt_4core3ptr9drop_glueNtCs9csPALq7qKU_10rtt_target14TerminalWriterEBD_)
+    16b4     16b4        0     1                 $t
+    16b5     16b5       18     1                 core::ptr::drop_glue::<rtt_target::TerminalWriter>
+    16cc     16cc        e     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvXs5_Cs9csPALq7qKU_10rtt_targetNtB5_14TerminalWriterNtNtCscYSsXGgWUvt_4core3fmt5Write9write_str)
+    16cc     16cc        0     1                 $t
+    16cd     16cd        e     1                 <rtt_target::TerminalWriter as core::fmt::Write>::write_str
+    16da     16da       78     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvYNtCs9csPALq7qKU_10rtt_target14TerminalWriterNtNtCscYSsXGgWUvt_4core3fmt5Write10write_charB4_)
+    16da     16da        0     1                 $t
+    16db     16db       78     1                 <rtt_target::TerminalWriter as core::fmt::Write>::write_char
+    1752     1752       26     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvMs_NtCs9csPALq7qKU_10rtt_target3rttNtB4_10RttChannel8set_mode)
+    1752     1752        0     1                 $t
+    1753     1753       26     1                 <rtt_target::rtt::RttChannel>::set_mode
+    1778     1778       20     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvMs_NtCs9csPALq7qKU_10rtt_target3rttNtB4_10RttChannel4init)
+    1778     1778        0     1                 $t
+    1779     1779       20     1                 <rtt_target::rtt::RttChannel>::init
+    1794     1794        0     1                 $d
+    1798     1798       54     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvNtNtCs9csPALq7qKU_10rtt_target5print10print_impl9write_str)
+    1798     1798        0     1                 $t
+    1799     1799       54     1                 rtt_target::print::print_impl::write_str
+    17e4     17e4        0     1                 $d
+    17ec     17ec       1c     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvMs2_NtNtCskbk55Kzjyhs_12snr8503x_hal6serial6serialNtB5_8SerialTx8write_u8)
+    17ec     17ec        0     1                 $t
+    17ed     17ed       1c     1                 <snr8503x_hal::serial::serial::SerialTx>::write_u8
+    1804     1804        0     1                 $d
+    1808     1808       16     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.text._RNvXs1_NtNtCskbk55Kzjyhs_12snr8503x_hal6serial6serialNtB5_8SerialTxNtNtCscYSsXGgWUvt_4core3fmt5Write9write_str)
+    1808     1808        0     1                 $t
+    1809     1809       16     1                 <snr8503x_hal::serial::serial::SerialTx as core::fmt::Write>::write_str
+    181e     181e        a     2         /home/anton/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/thumbv6m-none-eabi/lib/libcompiler_builtins-022296d716071622.rlib(compiler_builtins-022296d716071622.compiler_builtins.50d6384b06ea5e2-cgu.122.rcgu.o):(.text.__aeabi_memcpy)
+    181e     181e        0     1                 $t
+    181f     181f        a     1                 __aeabi_memcpy
+    1828     1828      21a     2         /home/anton/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/thumbv6m-none-eabi/lib/libcompiler_builtins-022296d716071622.rlib(compiler_builtins-022296d716071622.compiler_builtins.50d6384b06ea5e2-cgu.017.rcgu.o):(.text._RNvNtCsqTnK0wheOk_17compiler_builtins3mem6memcpy)
+    1828     1828        0     1                 $t
+    1829     1829      21a     1                 compiler_builtins::mem::memcpy
+    1a42     1a42       9a     2         /home/anton/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/thumbv6m-none-eabi/lib/libcompiler_builtins-022296d716071622.rlib(compiler_builtins-022296d716071622.compiler_builtins.50d6384b06ea5e2-cgu.187.rcgu.o):(.text.__aeabi_memclr4)
+    1a42     1a42        0     1                 $t
+    1a43     1a43       9a     1                 __aeabi_memclr4
+    1adc     1adc        a     2         /home/anton/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/thumbv6m-none-eabi/lib/libcompiler_builtins-022296d716071622.rlib(compiler_builtins-022296d716071622.compiler_builtins.50d6384b06ea5e2-cgu.363.rcgu.o):(.text.__aeabi_uidiv)
+    1adc     1adc        0     1                 $t
+    1add     1add        a     1                 __aeabi_uidiv
+    1ae6     1ae6      186     2         /home/anton/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/thumbv6m-none-eabi/lib/libcompiler_builtins-022296d716071622.rlib(compiler_builtins-022296d716071622.compiler_builtins.50d6384b06ea5e2-cgu.057.rcgu.o):(.text._RNvNtNtCsqTnK0wheOk_17compiler_builtins3int19specialized_div_rem11u32_div_rem.llvm.2737572503693733961)
+    1ae6     1ae6        0     1                 $t
+    1ae7     1ae7      186     1                 compiler_builtins::int::specialized_div_rem::u32_div_rem (.llvm.2737572503693733961)
+    1c6c     1c6c        e     4         /home/anton/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/thumbv6m-none-eabi/lib/libcompiler_builtins-022296d716071622.rlib(compiler_builtins-022296d716071622.compiler_builtins.50d6384b06ea5e2-cgu.461.rcgu.o):(.text.__aeabi_idivmod)
+    1c6c     1c6c        0     1                 $t
+    1c6d     1c6d        e     1                 __aeabi_idivmod
+    1c7a     1c7a       24     2         /home/anton/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/thumbv6m-none-eabi/lib/libcompiler_builtins-022296d716071622.rlib(compiler_builtins-022296d716071622.compiler_builtins.50d6384b06ea5e2-cgu.178.rcgu.o):(.text.__aeabi_idiv)
+    1c7a     1c7a        0     1                 $t
+    1c7b     1c7b       24     1                 __aeabi_idiv
+    1c9e     1c9e        6     2         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.HardFault.default)
+    1c9e     1c9e        0     1                 $t
+    1c9f     1c9f        6     1                 HardFault_
+    1ca4     1ca4        0     1         . = ALIGN(4)
+    1ca4     1ca4        0     1         __etext = .
+    1ca8     1ca8      50c     8 .rodata
+    1ca8     1ca8        0     1         . = ALIGN(4)
+    1ca8     1ca8        0     1         __srodata = .
+    1ca8     1ca8      1f4     1         <internal>:(.rodata.str1.1)
+    1e9c     1e9c       10     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.rodata..Lanon.93aee8075546521fc7fd87be7fb17e99.3)
+    1eac     1eac        7     1         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.rodata..Lanon.93aee8075546521fc7fd87be7fb17e99.4)
+    1eb3     1eb3       41     1         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.rodata..Lanon.93aee8075546521fc7fd87be7fb17e99.5)
+    1ef4     1ef4       2e     1         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.rodata..Lanon.93aee8075546521fc7fd87be7fb17e99.7)
+    1f24     1f24       10     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.rodata..Lanon.93aee8075546521fc7fd87be7fb17e99.8)
+    1f34     1f34       2b     1         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.rodata..Lanon.93aee8075546521fc7fd87be7fb17e99.9)
+    1f60     1f60       10     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.rodata..Lanon.93aee8075546521fc7fd87be7fb17e99.10)
+    1f70     1f70       10     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.rodata..Lanon.93aee8075546521fc7fd87be7fb17e99.12)
+    1f80     1f80       10     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.rodata..Lanon.93aee8075546521fc7fd87be7fb17e99.13)
+    1f90     1f90       51     1         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.rodata..Lanon.93aee8075546521fc7fd87be7fb17e99.15)
+    1fe4     1fe4       10     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.rodata..Lanon.93aee8075546521fc7fd87be7fb17e99.17)
+    1ff4     1ff4       10     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.rodata..Lanon.93aee8075546521fc7fd87be7fb17e99.19)
+    2004     2004        c     1         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.rodata..Lanon.93aee8075546521fc7fd87be7fb17e99.21)
+    2010     2010       34     1         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.rodata..Lanon.93aee8075546521fc7fd87be7fb17e99.22)
+    2044     2044       c8     1         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.rodata..Lanon.0d390501bda5d1ec8d71ea7a2011da11.198)
+    210c     210c       23     1         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.rodata..Lanon.0d390501bda5d1ec8d71ea7a2011da11.224)
+    212f     212f        c     1         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.rodata..Lanon.0d390501bda5d1ec8d71ea7a2011da11.448)
+    213b     213b        2     1         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.rodata..Lanon.0d390501bda5d1ec8d71ea7a2011da11.449)
+    213d     213d       18     1         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.rodata..Lanon.0d390501bda5d1ec8d71ea7a2011da11.482)
+    2158     2158       10     8         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.rodata._RNvNtNtCskBHkf9SB6id_4rtic6export8executor12WAKER_VTABLE)
+    2158     2158       10     1                 rtic::export::executor::WAKER_VTABLE
+    2168     2168       10     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.rodata..Lanon.b09f1a391d878d22162bad973c8005e5.1)
+    2178     2178       10     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.rodata..Lanon.b09f1a391d878d22162bad973c8005e5.2)
+    2188     2188       10     1         <internal>:(.rodata.cst16)
+    2198     2198       18     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.rodata..Lanon.b09f1a391d878d22162bad973c8005e5.13)
+    21b0     21b0        4     4         <internal>:(.rodata.cst4)
+    21b4     21b4        0     1         . = ALIGN(4)
+    21b4     21b4        0     1         __erodata = .
+20000000 20000000        0     4 .data
+20000000 20000000        0     1         . = ALIGN(4)
+20000000 20000000        0     1         __sdata = .
+20000000 20000000        0     1         . = ALIGN(4)
+20000000 20000000        0     1 . = ALIGN(4)
+20000000 20000000        0     1 __edata = .
+20000000 20000000        0     1 __sidata = LOADADDR(.data)
+    21c0     21c0        0    32 .gnu.sgstubs
+    21c0     21c0        0     1         . = ALIGN(32)
+    21c0     21c0        0     1         __veneer_base = .
+    21c0     21c0        0     1         . = ALIGN(32)
+    21c0     21c0        2     1 .defmt.end
+    21c0     21c0        1     1         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.defmt.end)
+    21c0     21c0        1     1                 _defmt_encoding_ = rzcobs
+    21c1     21c1        1     1         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.defmt.end)
+    21c1     21c1        1     1                 _defmt_version_ = 4
+    21c2     21c2       1e     1 . = ALIGN(32)
+    21e0     21e0        0     1 __veneer_limit = .
+20000000 20000000      578     4 .bss
+20000000 20000000        0     1         . = ALIGN(4)
+20000000 20000000        0     1         __sbss = .
+20000000 20000000       44     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.bss._RNvNtCs55XPbaccAkL_15rtic_serial_int3app32___rtic_internal_task_serial_EXEC)
+20000000 20000000       44     1                 rtic_serial_int::app::__rtic_internal_task_serial_EXEC
+20000044 20000044      400     1         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.bss._RNvNvNtCs55XPbaccAkL_15rtic_serial_int3app4init19__RTT_CHANNEL_BUFFER)
+20000044 20000044      400     1                 rtic_serial_int::app::init::_RTT_CHANNEL_BUFFER
+20000444 20000444       78     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.bss._RNvNvNtCs55XPbaccAkL_15rtic_serial_int3app4init7CHANNEL)
+20000444 20000444       78     1                 rtic_serial_int::app::init::CHANNEL
+200004bc 200004bc        4     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.bss._RNvNtCscDMvzoUkyOQ_15rtic_monotonics7systick11SYSTICK_CNT.0)
+200004bc 200004bc        4     1                 rtic_monotonics::systick::SYSTICK_CNT (.0)
+200004c0 200004c0       48     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.bss._SEGGER_RTT)
+200004c0 200004c0       48     1                 _SEGGER_RTT
+20000508 20000508       70     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.bss..L_MergedGlobals)
+20000508 20000508        1     1                 rtic_serial_int::app::init::INITIALIZED (.0)
+20000509 20000509        1     1                 rtic_serial_int::app::init::CHECK
+2000050a 2000050a        1     1                 rtt_target::defmt::TAKEN (.0)
+2000050b 2000050b        1     1                 rtt_target::defmt::ENCODER (.0)
+2000050c 2000050c        1     1                 rtt_target::defmt::ENCODER (.1)
+2000050d 2000050d        1     1                 rtt_target::defmt::ENCODER (.2)
+2000050e 2000050e        1     1                 DEVICE_PERIPHERALS
+20000510 20000510        4     1                 rtt_target::defmt::CS_RESTORE (.0)
+20000514 20000514        8     1                 rtic_monotonics::systick::SYSTICK_TIMER_QUEUE
+2000051c 2000051c       10     1                 rtic_serial_int::app::init::_RTT_CHANNEL_BUFFER
+2000052c 2000052c       10     1                 rtt_target::print::PRINT_TERMINAL
+2000053c 2000053c       3c     1                 rtic_serial_int::app::__rtic_internal_task_blink_EXEC
+20000578 20000578        0     1         . = ALIGN(4)
+20000578 20000578        0     1 . = ALIGN(4)
+20000578 20000578        0     1 __ebss = .
+20000578 20000578        4     4 .uninit
+20000578 20000578        0     1         . = ALIGN(4)
+20000578 20000578        0     1         __suninit = .
+20000578 20000578        0     1         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.uninit.rtic2)
+20000578 20000578        0     1                 rtic_serial_int::app::__rtic_internal_local_resource_tx
+20000578 20000578        0     1         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.uninit.rtic0)
+20000578 20000578        0     1                 rtic_serial_int::app::__rtic_internal_local_resource_gpio0
+20000578 20000578        4     4         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.uninit.rtic3)
+20000578 20000578        4     1                 rtic_serial_int::app::__rtic_internal_local_resource_serial_recv
+2000057c 2000057c        0     1         . = ALIGN(4)
+2000057c 2000057c        0     1         __euninit = .
+2000057c 2000057c        0     1 . = ALIGN(4)
+2000057c 2000057c        0     1 PROVIDE(__sheap = .)
+2000057c 2000057c        0     1 PROVIDE(_stack_end = .)
+2000057c 2000057c        0     1 
+2000057c 2000057c        0     1 
+2000057c 2000057c        0     1 
+2000057c 2000057c        0     1 
+2000057c 2000057c        0     1 
+2000057c 2000057c        0     1 
+2000057c 2000057c        0     1 
+2000057c 2000057c        0     1 
+2000057c 2000057c        0     1 
+2000057c 2000057c        0     1 
+2000057c 2000057c        0     1 
+2000057c 2000057c        0     1 
+2000057c 2000057c        0     1 
+2000057c 2000057c        0     1 
+2000057c 2000057c        0     1 
+2000057c 2000057c        0     1 
+2000057c 2000057c        0     1 PROVIDE(TIMER0_IRQn = DefaultHandler)
+2000057c 2000057c        0     1 PROVIDE(TIMER1_IRQn = DefaultHandler)
+2000057c 2000057c        0     1 PROVIDE(MCPWM0_IRQn = DefaultHandler)
+2000057c 2000057c        0     1 PROVIDE(MCPWM1_IRQn = DefaultHandler)
+2000057c 2000057c        0     1 PROVIDE(I2C_IRQn = DefaultHandler)
+2000057c 2000057c        0     1 PROVIDE(GPIO_IRQn = DefaultHandler)
+2000057c 2000057c        0     1 PROVIDE(HALL_IRQn = DefaultHandler)
+2000057c 2000057c        0     1 PROVIDE(CMP_IRQn = DefaultHandler)
+2000057c 2000057c        0     1 PROVIDE(ADC_IRQn = DefaultHandler)
+2000057c 2000057c        0     1 PROVIDE(DMA_IRQn = DefaultHandler)
+2000057c 2000057c        0     1 PROVIDE(WAKE_IRQn = DefaultHandler)
+2000057c 2000057c        0     1 
+       0        0       94     1 .comment
+       0        0       94     1         <internal>:(.comment)
+       0        0       32     1 .ARM.attributes
+       0        0       32     1         /data/workspace/rust/libs/snr8503x-hal/examples/target/thumbv6m-none-eabi/release/build/snr8503x-examples/08a65cd089564c15/out/rtic_serial_int.rtic_serial_int.3b5bd34515e0daf9-cgu.0.rcgu.o:(.ARM.attributes)
+       0        0     1000     4 .symtab
+       0        0     1000     4         <internal>:(.symtab)
+       0        0       7b     1 .shstrtab
+       0        0       7b     1         <internal>:(.shstrtab)
+       0        0     1fb6     1 .strtab
+       0        0     1fb6     1         <internal>:(.strtab)

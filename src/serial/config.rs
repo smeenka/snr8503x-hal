@@ -35,7 +35,7 @@ pub enum PinSelect {
 #[derive(Clone, Debug, PartialEq)]
 #[repr(u32)]
 pub enum StopBits {
-    #[doc = "2 stop bits"]
+    #[doc = "1 stop bits"]
     Stop1 = 0b00,
     #[doc = "2 stop bits"]
     Stop2 = 0b10,

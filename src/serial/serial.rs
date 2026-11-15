@@ -43,13 +43,13 @@ impl Event {
 
 /// Serial transmitter
 pub struct SerialTx {
-    uart: &'static uart0::RegisterBlock,
+//    uart: &'static uart0::RegisterBlock,
 }
 
 /// Serial abstraction
 pub struct Serial {
     tx: SerialTx,
-    uart: &'static uart0::RegisterBlock,
+    uart: Uart0,
 }
 
 pub trait SerialExt: Sized {
@@ -60,11 +60,9 @@ pub trait SerialExt: Sized {
 }
 
 impl Serial {
-    // constructor    
-    pub fn serial0(
+    pub fn init(
         peripherals: &Peripherals,
-        config: Config,
-    ) -> Self {
+        config: &Config) {
         // switch on uart
         peripherals.misc.sys_wr_protect().write(|w| unsafe { w.bits(0x7a83) });
         peripherals.misc.sys_clk_fen().modify(|r, w |unsafe {w.bits(r.bits() | 0x4)});
@@ -96,23 +94,30 @@ impl Serial {
                 port.gpio_fba98().modify(|r, w| unsafe { w.bits(r.bits() | 0x4) });
             }
         }
+    }
 
-        let uart = &peripherals.uart0;
+    // constructor    
+    pub fn serial0(
+        uart0: Uart0,
+        config: Config,
+    ) -> Self {
+     
+        //let uart = &peripherals.uart0;
         // baudrate
         let bdr = config.baudrate;
         let div = (SYSTEM_FREQ / bdr) -1;
-        uart.uart_divh().write(|w| unsafe { w.bits((div / 0x100) & 0xFF) });
-        uart.uart_divl().write(|w| unsafe { w.bits(div & 0xFF) });
+        uart0.uart_divh().write(|w| unsafe { w.bits((div / 0x100) & 0xFF) });
+        uart0.uart_divl().write(|w| unsafe { w.bits(div & 0xFF) });
 
         // configuration
         let mut creg = config.parity as u32;
         creg |= config.stopbits as u32;
         creg |= config.wordlength as u32;
         creg |= config.bitorder as u32;
-        uart.uart_ctrl().write(|w| unsafe { w.bits(creg) });
+        uart0.uart_ctrl().write(|w| unsafe { w.bits(creg) });
         Serial {
-            tx: SerialTx {uart: unsafe {&(*Uart0::ptr())} },
-            uart:  unsafe {&(*Uart0::ptr())}
+            tx: SerialTx { },
+            uart: uart0 //:  unsafe {&(*Uart0::ptr())}
         }
     }
 
@@ -137,12 +142,27 @@ impl Serial {
             .write(|w| unsafe { w.bits(event.val()) });
     }
     pub fn read_u8(&self) -> nb::Result<u8, nb::Error<Error>> {
-        Ok((self.uart.uart_buff().read().bits() & 0xFF) as u8)
+        let mask = Event::RxDone as u32;
+        if self.uart.uart_if().read().bits() &  mask  ==  mask{
+            self.uart.uart_if().write(|w| unsafe {w.bits(mask)});
+            Ok((self.uart.uart_buff().read().bits() & 0xFF) as u8)
+        } else {
+            Err(nb::Error::WouldBlock)
+        }
+    }            
+    pub fn write_u8(&self, byte: u8) -> nb::Result<(), nb::Error<Error>> {
+        // write unconditional a byte
+        self.uart.uart_buff().write(|w| unsafe { w.bits(byte as u32) });
+        let mask = Event::TxDone as u32;
+        // wait until txdone interrupt flag is set
+        while self.uart.uart_if().read().bits() &  mask  !=  mask{
+        }
+        self.uart.uart_if().write(|w| unsafe {w.bits(mask)});
+        Ok(())
     }            
 
     pub fn split_tx(&mut self) -> SerialTx {
         SerialTx {
-            uart: unsafe {&(*Uart0::ptr())} 
         }
     }
 
@@ -163,12 +183,16 @@ impl fmt::Write for SerialTx {
 }
 
 impl SerialTx {
+    /// write a byte, always block until byte is send
     pub fn write_u8(&self, byte: u8) -> nb::Result<(), nb::Error<Error>> {
-        if self.uart.uart_stt().read().bits() &  0x1  == 0x1 {
-            self.uart.uart_buff().write(|w| unsafe { w.bits(byte as u32) });
-            Ok(())
-        } else {
-            Err(nb::Error::WouldBlock)
+        let uart =  unsafe {&(*Uart0::ptr())};
+        // write unconditional a byte
+        uart.uart_buff().write(|w| unsafe { w.bits(byte as u32) });
+        let mask = Event::TxDone as u32;
+        // wait until txdone interrupt flag is set
+        while uart.uart_if().read().bits() &  mask  !=  mask{
         }
+        uart.uart_if().write(|w| unsafe {w.bits(mask)});
+        Ok(())
     }            
 }

@@ -5,10 +5,14 @@
 #![cfg_attr(docsrs, feature(doc_cfg))]
 #[doc = r"Number available in the NVIC for configuring priority"]
 pub const NVIC_PRIO_BITS: u8 = 2;
+#[cfg(feature = "rt")]
+pub use self::Interrupt as interrupt;
 #[allow(unused_imports)]
 use generic::*;
 #[doc = r"Common register and bit access and modify traits"]
 pub mod generic;
+#[cfg(feature = "rt")]
+pub use cortex_m_rt::interrupt;
 #[cfg(feature = "rt")]
 unsafe extern "C" {
     fn TIMER0_IRQn();
