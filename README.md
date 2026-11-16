@@ -1,5 +1,7 @@
 # snr8503x-hal
 
+LKS32MC03x
+
 A hal layer for the chip snr8505x as found on cheap chinese motordriver boards
 
 Hal copied from https://github.com/qnnnnez/snr8503x-rs

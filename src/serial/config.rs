@@ -22,13 +22,6 @@ pub enum BitOrder {
     MsbFirst  = 0b100,
 }
 
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-#[derive(Clone, Debug, PartialEq)]
-#[repr(u32)]
-pub enum PinSelect {
-    P1_67,
-    P0_78
-}
 
 
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
@@ -52,7 +45,6 @@ pub struct Config {
     pub(crate) parity: Parity,
     pub(crate) bitorder: BitOrder,
     pub(crate) stopbits: StopBits,
-    pub(crate) pinselect: PinSelect,
 }
 
 
@@ -79,10 +71,6 @@ impl Config {
         self.stopbits = s;
         self
     }
-    pub fn pinselect(mut self, p: PinSelect) -> Self {
-        self.pinselect = p;
-        self
-    }
 }
 
 impl Default for Config {
@@ -93,7 +81,6 @@ impl Default for Config {
             parity: Parity::ParityNone,
             stopbits: StopBits::Stop1,
             bitorder:BitOrder::LsbFirst,
-            pinselect: PinSelect::P1_67
         }
     }
 }

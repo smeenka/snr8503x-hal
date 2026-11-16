@@ -2,11 +2,9 @@
 #![no_std]
 
 // Some panic handler needs to be included. This one halts the processor on panic.
-use panic_halt as _;
 use core::default::Default;
-use defmt::info;
-//use defmt_rtt as _; // wires up RTT as the transport for defmt
 use rtt_target::{rprintln, rtt_init_default};
+use panic_rtt_target as _;
 use snr8503x_hal::gpio;
 use snr8503x_hal::delay;
 use snr8503x_hal::system::System;
@@ -19,7 +17,7 @@ fn main() -> ! {
     // initialization
     let peripherals = pac::Peripherals::take().unwrap();
     let core_peripherals = cortex_m::Peripherals::take().unwrap();
-    System::init_system(&peripherals);
+    let _system = System::system(peripherals.misc);
 
     let channels = rtt_init_default!();
     rtt_target::set_print_channel(channels.up.0);

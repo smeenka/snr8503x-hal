@@ -13,10 +13,11 @@ use snr8503_pac;
 #[app(device = snr8503_pac)]
 mod app {
     use super::*;
-    use snr8503x_hal::system::System;
+    use snr8503x_hal::system::{System, SystemDev};
     use snr8503x_hal::gpio;
     use snr8503x_hal::delay::Delay;
     use snr8503_pac::Gpio0;
+    use snr8503x_hal::watchdog::Watchdog;
 
     #[shared]
     struct Shared {}
@@ -28,7 +29,13 @@ mod app {
 
     #[init]
     fn init(mut cx: init::Context) -> (Shared, Local) {
-        //debug::exit(debug::EXIT_SUCCESS); // Exit QEMU simulator
+        // initialize clocks to 48 mhz
+        let system = System::system(cx.device.misc);
+        system.switch_on(SystemDev::Uart);
+
+        // switch off watchdog
+        let watchdog = Watchdog::watchdog(cx.device.aon);        
+
         let channels = rtt_init! { 
         up: {
             0: { size: 256, mode: ChannelMode::NoBlockSkip, name: "terminal", section: ".rtt_data" }
@@ -42,8 +49,6 @@ mod app {
         rtt_target::set_print_channel(channels.up.0);
         rtt_target::set_defmt_channel(channels.up.1);    
         
-        System::init_system(&cx.device);
-
         // Initialize Delay (48 MHz system clock)
         let mut delay = Delay::new(cx.core.SYST, 48_000_000);
         // be sure to wait a second before the reset pin is configured as gpio output

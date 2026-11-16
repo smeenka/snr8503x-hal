@@ -1,8 +1,7 @@
 #![allow(non_snake_case)]
 #![allow(unsafe_code)]
 
-use snr8503_pac::{Uart0, Peripherals, uart0};
-use crate::serial::PinSelect::{P0_78, P1_67};
+use snr8503_pac::{Uart0, Gpio0, Gpio1};
 use crate::serial::{Config, InvalidConfig};
 use crate::SYSTEM_FREQ;
 use core::fmt;
@@ -60,40 +59,26 @@ pub trait SerialExt: Sized {
 }
 
 impl Serial {
-    pub fn init(
-        peripherals: &Peripherals,
-        config: &Config) {
-        // switch on uart
-        peripherals.misc.sys_wr_protect().write(|w| unsafe { w.bits(0x7a83) });
-        peripherals.misc.sys_clk_fen().modify(|r, w |unsafe {w.bits(r.bits() | 0x4)});
-        peripherals.misc.sys_wr_protect().write(|w| unsafe { w.bits(0x0) });
-
-        // pinselect 
-        match config.pinselect {
-            P1_67 => {
-                let port = &peripherals.gpio1;
-                // pin 1.7: RXD
-                port.gpio_poe().modify(|r, w| unsafe { w.bits(r.bits() & !0x80) });
-                port.gpio_pie().modify(|r, w| unsafe { w.bits(r.bits() | 0x80 ) });
-                // pin 1.6: TXD
-                port.gpio_poe().modify(|r, w| unsafe { w.bits(r.bits() | 0x40 ) });
-                port.gpio_pie().modify(|r, w| unsafe { w.bits(r.bits() & !(0x40)) });
-                // enable uart on p1.6 and p1.7
-                port.gpio_f7654().modify(|r, w| unsafe { w.bits(r.bits() | 0x4400) });
-            }
-            P0_78 => {
-                let port = &peripherals.gpio0;
-                // pin 0.7: RXD
-                port.gpio_poe().modify(|r, w| unsafe { w.bits(r.bits() & !0x80) });
-                port.gpio_pie().modify(|r, w| unsafe { w.bits(r.bits() | 0x80 ) });
-                // pin 0.8: TXD
-                port.gpio_poe().modify(|r, w| unsafe { w.bits(r.bits() | 0x100 ) });
-                port.gpio_pie().modify(|r, w| unsafe { w.bits(r.bits() & !(0x100)) });
-                // enable uart on p0. and p0.8
-                port.gpio_f7654().modify(|r, w| unsafe { w.bits(r.bits() | 0x4000) });
-                port.gpio_fba98().modify(|r, w| unsafe { w.bits(r.bits() | 0x4) });
-            }
-        }
+    pub fn port0_pin78 (gpio: &Gpio0) {
+        // pin 0.7: RXD
+        gpio.gpio_poe().modify(|r, w| unsafe { w.bits(r.bits() & !0x80) });
+        gpio.gpio_pie().modify(|r, w| unsafe { w.bits(r.bits() | 0x80 ) });
+        // pin 0.8: TXD
+        gpio.gpio_poe().modify(|r, w| unsafe { w.bits(r.bits() | 0x100 ) });
+        gpio.gpio_pie().modify(|r, w| unsafe { w.bits(r.bits() & !(0x100)) });
+        // enable uart on p0. and p0.8
+        gpio.gpio_f7654().modify(|r, w| unsafe { w.bits(r.bits() | 0x4000) });
+        gpio.gpio_fba98().modify(|r, w| unsafe { w.bits(r.bits() | 0x4) });
+    }
+    pub fn port1_pin67 (gpio: &Gpio1) {
+        // pin 1.7: RXD
+        gpio.gpio_poe().modify(|r, w| unsafe { w.bits(r.bits() & !0x80) });
+        gpio.gpio_pie().modify(|r, w| unsafe { w.bits(r.bits() | 0x80 ) });
+        // pin 1.6: TXD
+        gpio.gpio_poe().modify(|r, w| unsafe { w.bits(r.bits() | 0x40 ) });
+        gpio.gpio_pie().modify(|r, w| unsafe { w.bits(r.bits() & !(0x40)) });
+        // enable uart on p1.6 and p1.7
+        gpio.gpio_f7654().modify(|r, w| unsafe { w.bits(r.bits() | 0x4400) });
     }
 
     // constructor    
@@ -161,7 +146,7 @@ impl Serial {
         Ok(())
     }            
 
-    pub fn split_tx(&mut self) -> SerialTx {
+    pub fn split_tx(&self) -> SerialTx {
         SerialTx {
         }
     }

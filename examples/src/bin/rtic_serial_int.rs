@@ -26,8 +26,9 @@ mod app {
   use snr8503x_hal::gpio;
   use snr8503_pac::Gpio0;
   use snr8503x_hal::serial::{Serial, Config, SerialTx};
-  use snr8503x_hal::system::System;
+  use snr8503x_hal::system::{System, SystemDev};
   use snr8503x_hal::serial::Event;
+  use snr8503x_hal::watchdog::Watchdog;  
   /* bring dependencies into scope */
 
   #[shared]
@@ -45,13 +46,18 @@ mod app {
 
   #[init]
   fn init(mut cx: init::Context) -> (Shared, Local) {
-    System::init_system(&cx.device);
+    // initialize clocks to 48 mhz
+    let system = System::system(cx.device.misc);
+    system.switch_on(SystemDev::Uart);
+
+    // switch off watchdog
+    let watchdog = Watchdog::watchdog(cx.device.aon);
 
     // Initialize Mono interrupt & clocks
     Mono::start(cx.core.SYST, 48_000_000);
 
     let channels = rtt_init_default!();
-    rtt_target::set_print_channel(channels.up.0);
+    rtt_target::set_print_channel(channels.up.0);   
 
     rprintln!("rtic_serial");
 
@@ -62,10 +68,9 @@ mod app {
     gpio::init(&cx.device.gpio0, &gpio_config);
 
     let config = Config::default().baudrate(114700); // clock frequency is 49 mhz 2% too fast
-    Serial::init(&cx.device, &config);
-
-    let mut serial = Serial::serial0(cx.device.uart0, config);
+    let serial = Serial::serial0(cx.device.uart0, config);
     serial.listen(Event::RxDone);
+    Serial::port1_pin67(&cx.device.gpio1);
     let mut tx = serial.split_tx();
 
     writeln!(&mut tx, "Starting rtic_serial_int with receive in interrupt\r").unwrap();    
