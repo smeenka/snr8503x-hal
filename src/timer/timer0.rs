@@ -2,8 +2,6 @@
 #![allow(unsafe_code)]
 
 use crate::timer::{Config, TimerEvent} ;
-use crate::SYSTEM_FREQ;
-
 
 /// timer abstraction
 pub struct Timer0 {
