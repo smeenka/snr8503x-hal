@@ -2,8 +2,10 @@
 #![no_std]
 
 // Some panic handler needs to be included. This one halts the processor on panic.
+use defmt::info;
+use defmt_rtt as _; // wires up RTT as the transport for defmt
+use panic_halt as _;
 use core::default::Default;
-use rtt_target::{rprintln, rtt_init_default};
 use panic_rtt_target as _;
 use snr8503x_hal::gpio;
 use snr8503x_hal::delay;
@@ -19,9 +21,7 @@ fn main() -> ! {
     let core_peripherals = cortex_m::Peripherals::take().unwrap();
     let _system = System::system(peripherals.misc);
 
-    let channels = rtt_init_default!();
-    rtt_target::set_print_channel(channels.up.0);
-    rprintln!("blinky");
+    info!("blinky");
 
     // Initialize Delay (48MHz system clock)
     let mut delay = delay::Delay::new(core_peripherals.SYST, 48_000_000);
@@ -34,11 +34,11 @@ fn main() -> ! {
     gpio_config.mode = gpio::Mode::Output;
     gpio::init(&peripherals.gpio0, &gpio_config);
 
-    rprintln!("Ready for takeoff");
+    info!("Ready for takeoff");
     let mut count = 0;
 
     loop {
-        rprintln!("Set led:{}", count);
+        info!("Set led:{}", count);
         count +=1;
         for _i in 0..4 { 
         // application logic

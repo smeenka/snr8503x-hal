@@ -41,7 +41,6 @@ impl System {
         // pin 1.8 and 1.9 multiplexed for SWD, not available for IO
         system.sys_wr_protect().write(|w| unsafe { w.bits(0x7a83) });
         system.sys_io_cfg().write(|w|unsafe {w.bits(0x60)});
-        system.sys_wr_protect().write(|w| unsafe { w.bits(0x0) });
 
         System {
             system
@@ -54,6 +53,14 @@ impl System {
     pub fn switch_off(&self, dev: SystemDev) {
         self.system.sys_wr_protect().write(|w| unsafe { w.bits(0x7a83) });
         self.system.sys_clk_fen().modify(|r, w |unsafe {w.bits(r.bits() & !(dev as u32))});
+    }
+    /// switch on ADC with internal reference of 2.4 volt and multiplier 1. Range = +/- 2.4 volt 
+    pub fn switch_on_adc(&self) {
+        self.system.sys_wr_protect().write(|w| unsafe { w.bits(0x7a83) });
+        let mask = 1 << 6 | 1 <<8 | 1 << 10 | 1<<12; // Adc, Bandgap Temp sensor all on, range multiplier on 1
+        self.system.sys_afe_reg0().modify(|r, w| unsafe { w.bits(r.bits() | mask) });
+        // set the sampling time to 8. so the sample frequency is 24/(8+12)=1.2Msps
+        self.system.sys_afe_reg2().write(|w| unsafe { w.bits(8 << 8) });
     }
 
 }

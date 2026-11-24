@@ -16,7 +16,6 @@ portable-atomic={version="1.15", default-features = false, features=["critical-s
 rtic = {features = ["thumbv6-backend"], version = "2.4.0"}
 rtic-monotonics = {features = ["cortex-m-systick"], version = "3.0"}
 rtic-sync = {version = "1.6", features = []}
-rtt-target = {version = "0.6", features = ["log", "defmt"]}
 panic-rtt-target="0.2"
 
 
