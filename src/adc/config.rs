@@ -1,5 +1,3 @@
-use crate::timer::TimerClkDiv;
-
 
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Clone, Debug, PartialEq)]

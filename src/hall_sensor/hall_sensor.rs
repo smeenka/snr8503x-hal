@@ -1,8 +1,9 @@
 #![allow(non_snake_case)]
 #![allow(unsafe_code)]
 
-use snr8503_pac::{Hall, Gpio0};
+use snr8503_pac::{Hall};
 use crate::hall_sensor::{Config, HallEvent};
+use crate::gpio::{PinMode, AfMode, PullMode, Pin};
 use super::*;
 
 /// HallSensor abstraction
@@ -12,18 +13,12 @@ pub struct HallSensor {
 
 
 impl HallSensor {
-    pub fn port0_pin456 (port: &Gpio0) {
-        let mask = 0b111_0000; //port p0 pin 4 5 and 6
-        // switch on input enable
-        port.gpio_pie().modify(|r, w| unsafe { w.bits(r.bits() | mask ) });
-        // switch off ouput enable
-        port.gpio_poe().modify(|r, w| unsafe { w.bits(r.bits() & !mask ) });
-        // enable hall sensor  on p0.4. and p0.5 and p0.6
-        port.gpio_f7654().modify(|r, w| unsafe { w.bits(r.bits() | 0x222) });
-    }    
     // constructor    
     pub fn hall_sensor(
         hall: Hall,
+        pin_a: Pin,
+        pin_b:Pin,
+        pin_c: Pin,
         config: Config,
     ) -> Self {
         // configuration
@@ -38,6 +33,15 @@ impl HallSensor {
             sensor.set_config_bit(HallConfigBit::Filter75);
         }
         sensor.set_config_bit(HallConfigBit::Enable);
+        pin_a.pin_mode(PinMode::Input);
+        pin_b.pin_mode(PinMode::Input);
+        pin_c.pin_mode(PinMode::Input);
+        pin_a.pull_mode(PullMode::PullUp);
+        pin_b.pull_mode(PullMode::PullUp);
+        pin_c.pull_mode(PullMode::PullUp);
+        pin_a.af_function(AfMode::HallInput);
+        pin_b.af_function(AfMode::HallInput);
+        pin_c.af_function(AfMode::HallInput);
         sensor
     }
 

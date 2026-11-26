@@ -1,8 +1,9 @@
 #![allow(non_snake_case)]
 #![allow(unsafe_code)]
 
-use snr8503_pac::{Uart0, Gpio0, Gpio1};
+use snr8503_pac::{Uart0 };
 use crate::serial::{Config, InvalidConfig};
+use crate::gpio::{Pin, PinMode, AfMode};   
 use crate::SYSTEM_FREQ;
 use core::fmt;
 use nb::block;
@@ -59,31 +60,11 @@ pub trait SerialExt: Sized {
 }
 
 impl Serial {
-    pub fn port0_pin78 (gpio: &Gpio0) {
-        // pin 0.7: RXD
-        gpio.gpio_poe().modify(|r, w| unsafe { w.bits(r.bits() & !0x80) });
-        gpio.gpio_pie().modify(|r, w| unsafe { w.bits(r.bits() | 0x80 ) });
-        // pin 0.8: TXD
-        gpio.gpio_poe().modify(|r, w| unsafe { w.bits(r.bits() | 0x100 ) });
-        gpio.gpio_pie().modify(|r, w| unsafe { w.bits(r.bits() & !(0x100)) });
-        // enable uart on p0. and p0.8
-        gpio.gpio_f7654().modify(|r, w| unsafe { w.bits(r.bits() | 0x4000) });
-        gpio.gpio_fba98().modify(|r, w| unsafe { w.bits(r.bits() | 0x4) });
-    }
-    pub fn port1_pin67 (gpio: &Gpio1) {
-        // pin 1.7: RXD
-        gpio.gpio_poe().modify(|r, w| unsafe { w.bits(r.bits() & !0x80) });
-        gpio.gpio_pie().modify(|r, w| unsafe { w.bits(r.bits() | 0x80 ) });
-        // pin 1.6: TXD
-        gpio.gpio_poe().modify(|r, w| unsafe { w.bits(r.bits() | 0x40 ) });
-        gpio.gpio_pie().modify(|r, w| unsafe { w.bits(r.bits() & !(0x40)) });
-        // enable uart on p1.6 and p1.7
-        gpio.gpio_f7654().modify(|r, w| unsafe { w.bits(r.bits() | 0x4400) });
-    }
-
     // constructor    
     pub fn serial0(
         uart0: Uart0,
+        rxd: Pin,
+        txd: Pin,
         config: Config,
     ) -> Self {
      
@@ -100,6 +81,10 @@ impl Serial {
         creg |= config.wordlength as u32;
         creg |= config.bitorder as u32;
         uart0.uart_ctrl().write(|w| unsafe { w.bits(creg) });
+        rxd.af_function(AfMode::Uart);
+        rxd.pin_mode(PinMode::Input);
+        txd.af_function(AfMode::Uart);
+        txd.pin_mode(PinMode::Output);
         Serial {
             tx: SerialTx { },
             uart: uart0 //:  unsafe {&(*Uart0::ptr())}
@@ -143,6 +128,8 @@ impl Serial {
         while self.uart.uart_if().read().bits() &  mask  !=  mask{
         }
         self.uart.uart_if().write(|w| unsafe {w.bits(mask)});
+        // wait half a bit time on 115200 baud, to compensate for the baudrate variations
+        cortex_m::asm::delay(24);
         Ok(())
     }            
 
@@ -178,6 +165,8 @@ impl SerialTx {
         while uart.uart_if().read().bits() &  mask  !=  mask{
         }
         uart.uart_if().write(|w| unsafe {w.bits(mask)});
+        // wait half a bit time on 115200 baud, to compensate for the baudrate variations
+        cortex_m::asm::delay(24);
         Ok(())
     }            
 }
