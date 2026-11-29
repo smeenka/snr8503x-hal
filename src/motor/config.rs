@@ -1,14 +1,16 @@
 use crate::timer::TimerClkDiv;
+use crate::gpio::{Pin, PinMode, AfMode, PullMode};   
 
 
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, PartialEq)]
 pub struct Config {
     pub(crate) clk_div: TimerClkDiv,
     pub(crate) threshold0: u16,
     pub(crate) threshold1: u16,
     pub(crate) deadzone_p: u16,
     pub(crate) deadzone_n: u16,
+    pub(crate) stop: Option<Pin>,
 }
 
 
@@ -40,6 +42,21 @@ impl Config {
         self.threshold0 =  1_999;
         self
     }
+    pub fn pins6(self, ul: Pin, uh: Pin, vl:Pin, vh:Pin, wl:Pin, wh: Pin)-> Self {
+        let pins = [ul,uh,vl,vh,wl,wh];
+        for pin in pins {
+            pin.pin_mode(PinMode::Output);
+            pin.af_function(AfMode::McPwm);
+        }
+        self
+    }
+    pub fn stop_pin(mut self, stop:Pin) -> Self{
+        stop.pin_mode(PinMode::Input);
+        stop.pull_mode(PullMode::PullUp);
+        stop.af_function(AfMode::McPwm);
+        self.stop = Some(stop);
+        self
+    }
 }
 
 impl Default for Config {
@@ -51,6 +68,7 @@ impl Default for Config {
             threshold1: 1_999,
             deadzone_p: 50,
             deadzone_n: 50,  // for a base clock of 48 Mhz (20 ns) this is about 1 us
+            stop:None
          }
     }
 }

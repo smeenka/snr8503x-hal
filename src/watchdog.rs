@@ -10,7 +10,7 @@ pub struct Watchdog {
 
 
 impl Watchdog {
-    pub fn watchdog(
+    pub fn init(
         aon: Aon,
     ) -> Self {
         // disable watch (enabled by default)

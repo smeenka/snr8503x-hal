@@ -42,12 +42,12 @@ mod app {
     #[init]
     fn init(mut cx: init::Context) -> (Shared, Local) {
         // initialize clocks to 48 mhz
-        let system = System::system(cx.device.misc);
+        let system = System::init(cx.device.misc);
         system.switch_on(SystemDev::Uart);
         system.switch_on(SystemDev::Hall);
 
         // switch off watchdog
-        let watchdog = Watchdog::watchdog(cx.device.aon);
+        let watchdog = Watchdog::init(cx.device.aon);
 
         // Initialize Mono interrupt & clocks
         Mono::start(cx.core.SYST, 48_000_000);
@@ -59,7 +59,7 @@ mod app {
         let pinsb = gpiob::split();
 
         let config = serial::Config::default().baudrate(114700); // clock frequency is 49 mhz 2% too fast
-        let serial = Serial::serial0(cx.device.uart0, pinsb.pb7, pinsb.pb6, config);
+        let serial = Serial::init(cx.device.uart0, pinsb.pb7, pinsb.pb6, config);
 
         let mut tx = serial.split_tx();
         let mut tx1 = serial.split_tx();
@@ -70,7 +70,7 @@ mod app {
             .filter_width(1000)
             .filter_7_5(true);
         let mut hall =
-            HallSensor::hall_sensor(cx.device.hall, pinsa.pa4, pinsa.pa5, pinsa.pa6, config);
+            HallSensor::init(cx.device.hall, pinsa.pa4, pinsa.pa5, pinsa.pa6, config);
         hall.set_config_bit(HallConfigBit::ChangeIe);
         hall.set_config_bit(HallConfigBit::OverflowIe);
 

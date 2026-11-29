@@ -11,7 +11,7 @@ pub struct Adc {
 
 impl Adc {
     // constructor    
-    pub fn analog(
+    pub fn init(
         adc: snr8503_pac::Adc,
         _config: Config,
     ) -> Self {

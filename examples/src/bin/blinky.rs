@@ -17,7 +17,7 @@ fn main() -> ! {
     // initialization
     let peripherals = pac::Peripherals::take().unwrap();
     let core_peripherals = cortex_m::Peripherals::take().unwrap();
-    let _system = System::system(peripherals.misc);
+    let _system = System::init(peripherals.misc);
 
     info!("blinky");
 

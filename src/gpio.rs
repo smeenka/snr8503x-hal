@@ -40,6 +40,7 @@ pub trait GpioExt {
     fn split(self) -> Self::Parts;
 }
 
+#[derive(Clone, PartialEq)]
 pub struct Pin {
     i: u8,
     port_nr: u8

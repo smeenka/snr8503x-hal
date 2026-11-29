@@ -61,7 +61,7 @@ pub trait SerialExt: Sized {
 
 impl Serial {
     // constructor    
-    pub fn serial0(
+    pub fn init (
         uart0: Uart0,
         rxd: Pin,
         txd: Pin,

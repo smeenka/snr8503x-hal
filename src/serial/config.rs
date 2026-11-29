@@ -25,7 +25,7 @@ pub enum BitOrder {
 
 
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, PartialEq)]
 #[repr(u32)]
 pub enum StopBits {
     #[doc = "1 stop bits"]
@@ -34,11 +34,11 @@ pub enum StopBits {
     Stop2 = 0b10,
 }
 
-#[derive(Debug)]
+#[derive()]
 pub struct InvalidConfig;
 
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, PartialEq)]
 pub struct Config {
     pub(crate) baudrate: u32,
     pub(crate) wordlength: WordLength,

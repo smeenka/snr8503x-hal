@@ -14,7 +14,7 @@ pub struct HallSensor {
 
 impl HallSensor {
     // constructor    
-    pub fn hall_sensor(
+    pub fn init(
         hall: Hall,
         pin_a: Pin,
         pin_b:Pin,

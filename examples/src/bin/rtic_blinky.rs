@@ -29,13 +29,13 @@ mod app {
     #[init]
     fn init(mut cx: init::Context) -> (Shared, Local) {
         // initialize clocks to 48 mhz
-        let system = System::system(cx.device.misc);
+        let system = System::init(cx.device.misc);
 
         // Initialize Mono interrupt & clocks
         Mono::start(cx.core.SYST, 48_000_000);
 
         // switch off watchdog
-        let watchdog = Watchdog::watchdog(cx.device.aon);
+        let watchdog = Watchdog::init(cx.device.aon);
 
         let pins = gpioa::split();
         let led = pins.pa0;

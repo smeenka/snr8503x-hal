@@ -44,11 +44,11 @@ mod app {
     #[init]
     fn init(mut cx: init::Context) -> (Shared, Local) {
         // initialize clocks to 48 mhz
-        let system = System::system(cx.device.misc);
+        let system = System::init(cx.device.misc);
         system.switch_on(SystemDev::Uart);
 
         // switch off watchdog
-        let watchdog = Watchdog::watchdog(cx.device.aon);
+        let watchdog = Watchdog::init(cx.device.aon);
 
         // Initialize Mono interrupt & clocks
         Mono::start(cx.core.SYST, 48_000_000);
@@ -59,8 +59,8 @@ mod app {
         led.pin_mode(PinMode::Output);
         let pinsb = gpiob::split();
 
-        let config = Config::default().baudrate(114700); // clock frequency is 49 mhz 2% too fast
-        let serial = Serial::serial0(cx.device.uart0, pinsb.pb7, pinsb.pb6, config);
+        let config = Config::default().baudrate(115200); 
+        let serial = Serial::init(cx.device.uart0, pinsb.pb7, pinsb.pb6, config);
         serial.listen(Event::RxDone);
         let mut tx = serial.split_tx();
 

@@ -52,14 +52,14 @@ mod app {
     #[init]
     fn init(mut cx: init::Context) -> (Shared, Local) {
         // initialize clocks to 48 mhz
-        let system = System::system(cx.device.misc);
+        let system = System::init(cx.device.misc);
         system.switch_on(SystemDev::Uart);
         system.switch_on(SystemDev::Timer0);
         system.switch_on(SystemDev::Timer1);
         system.switch_on(SystemDev::McPwm);
 
         // switch off watchdog
-        let watchdog = Watchdog::watchdog(cx.device.aon);
+        let watchdog = Watchdog::init(cx.device.aon);
 
         // Initialize Mono interrupt & clocks
         Mono::start(cx.core.SYST, 48_000_000);
@@ -72,7 +72,7 @@ mod app {
         let pinsb = gpiob::split();
 
         let config = serial::Config::default().baudrate(114700); // clock frequency is 49 mhz 2% too fast
-        let serial = Serial::serial0(cx.device.uart0, pinsb.pb7, pinsb.pb6, config);
+        let serial = Serial::init(cx.device.uart0, pinsb.pb7, pinsb.pb6, config);
 
         // Configure P0.0 as Output, reset is not available anymore
         let mut tx0 = serial.split_tx();
@@ -89,10 +89,10 @@ mod app {
         let timer1 = Timer1::timer1(cx.device.timer1, config);
         timer1.listen(TimerEvent::OverZero);
 
-        let config = motor::Config::default().khz_24();
-        let motor = Motor::motor(cx.device.mcpwm, config);
+        let config = motor::Config::default().khz_24().pins6(pinsa.pa10, pinsa.pa11, pinsa.pa12, pinsa.pa13, pinsa.pa14, pinsa.pa15);
+        
+        let motor = Motor::init(cx.device.mcpwm, config);
         motor.listen0(MotorEvent::T0);
-        Motor::port0_pin10_15(&cx.device.gpio0);
 
         // Schedule the blinking task
         task_blink::spawn().ok();

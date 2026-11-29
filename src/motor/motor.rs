@@ -2,7 +2,7 @@
 #![allow(unsafe_code)]
 
 use crate::motor::{Config, MotorEvent} ;
-use snr8503_pac::{Gpio0, Mcpwm};
+use snr8503_pac::Mcpwm;
 
 
 /// mcpwm abstraction
@@ -12,17 +12,8 @@ pub struct Motor {
 
 
 impl Motor {
-    pub fn port0_pin10_15 (gpio: &Gpio0) {
-        let mask = 0xFC_00; // bits 10..15
-        // input/ouput
-        gpio.gpio_pie().modify(|r, w| unsafe { w.bits(r.bits() & !mask) });
-        gpio.gpio_poe().modify(|r, w| unsafe { w.bits(r.bits() | mask ) });
-        // enable motor pwm outputs
-        gpio.gpio_ffedc().modify(|r, w| unsafe { w.bits(r.bits() | 0x3333) });
-        gpio.gpio_fba98().modify(|r, w| unsafe { w.bits(r.bits() | 0x3300) });
-    }    
-    // constructor. Only Timer 0 is configured and ready to use.
-    pub fn motor(
+    // constructor 
+    pub fn init(
         mcpwm: Mcpwm,
         config: Config,
     ) -> Self {

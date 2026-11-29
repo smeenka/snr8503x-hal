@@ -23,7 +23,9 @@ pub struct System {
 }
 
 impl System {
-    pub fn system(system:Misc) -> Self {
+
+    //constructor
+    pub fn init(system:Misc) -> Self {
         // Initializes the system clock to 48 MHz
         // write password for changing sys registers
         system.sys_wr_protect().write(|w| unsafe { w.bits(0x7a83) });

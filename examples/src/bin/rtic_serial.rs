@@ -40,11 +40,11 @@ mod app {
     #[init]
     fn init(mut cx: init::Context) -> (Shared, Local) {
         // initialize clocks to 48 mhz
-        let system = System::system(cx.device.misc);
+        let system = System::init(cx.device.misc);
         system.switch_on(SystemDev::Uart);
 
         // switch off watchdog
-        let watchdog = Watchdog::watchdog(cx.device.aon);
+        let watchdog = Watchdog::init(cx.device.aon);
 
         // Initialize Mono interrupt & clocks
         Mono::start(cx.core.SYST, 48_000_000);
@@ -57,7 +57,7 @@ mod app {
         let pinsb = gpiob::split();
 
         let config = Config::default().baudrate(114700); // clock frequency is 49 mhz 2% too fast
-        let mut serial = Serial::serial0(cx.device.uart0, pinsb.pb7, pinsb.pb6, config);
+        let mut serial = Serial::init(cx.device.uart0, pinsb.pb7, pinsb.pb6, config);
         let mut tx = serial.split_tx();
         writeln!(&mut serial, "Starting serial Rx test\r").unwrap();
         writeln!(&mut tx, "Starting serial Rx test, now via tx \r").unwrap();
@@ -68,7 +68,7 @@ mod app {
         (Shared {}, Local { led, serial, tx })
     }
 
-    #[task(local = [led ])]
+    #[task(local = [led ])] 
     async fn task_blink(mut cx: task_blink::Context) {
         let mut count = 0;
         let mut instant = Mono::now();

@@ -11,7 +11,7 @@ pub struct Timer1 {
 
 impl Timer1 {
     // constructor    
-    pub fn timer1(
+    pub fn init(
         timer: snr8503_pac::Timer1,
         config: Config,
     ) -> Self {

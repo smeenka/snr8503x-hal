@@ -47,13 +47,13 @@ mod app {
     #[init]
     fn init(mut cx: init::Context) -> (Shared, Local) {
         // initialize clocks to 48 mhz
-        let system = System::system(cx.device.misc);
+        let system = System::init(cx.device.misc);
         system.switch_on(SystemDev::Uart);
         system.switch_on(SystemDev::Timer0);
         system.switch_on(SystemDev::Timer1);
 
         // switch off watchdog
-        let watchdog = Watchdog::watchdog(cx.device.aon);
+        let watchdog = Watchdog::init(cx.device.aon);
 
         // Initialize Mono interrupt & clocks
         Mono::start(cx.core.SYST, 48_000_000);
@@ -65,7 +65,7 @@ mod app {
         let pinsb = gpiob::split();
 
         let config = serial::Config::default().baudrate(114700); // clock frequency is 49 mhz 2% too fast
-        let serial = Serial::serial0(cx.device.uart0, pinsb.pb7, pinsb.pb6, config);
+        let serial = Serial::init(cx.device.uart0, pinsb.pb7, pinsb.pb6, config);
 
         let mut tx0 = serial.split_tx();
         let mut tx1 = serial.split_tx();
@@ -73,11 +73,11 @@ mod app {
         writeln!(&mut tx0, "Starting rtic_timer01\r").unwrap();
 
         let config = timer::Config::default().khz_1();
-        let timer0 = Timer0::timer0(cx.device.timer0, config);
+        let timer0 = Timer0::init(cx.device.timer0, config);
         timer0.listen(TimerEvent::OverZero);
 
         let config = timer::Config::default().khz_5();
-        let timer1 = Timer1::timer1(cx.device.timer1, config);
+        let timer1 = Timer1::init(cx.device.timer1, config);
         timer1.listen(TimerEvent::OverZero);
 
         // Schedule the blinking task
