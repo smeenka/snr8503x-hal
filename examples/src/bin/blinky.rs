@@ -8,7 +8,7 @@ use defmt_rtt as _; // wires up RTT as the transport for defmt
 use panic_halt as _;
 use snr8503_pac as pac;
 use snr8503x_hal::delay;
-use snr8503x_hal::gpio::{PinMode, gpioa};
+use snr8503x_hal::gpio::{GpioA, PinMode};
 use snr8503x_hal::system::System;
 
 // Use `main` as the entry point of this application, which may not return.
@@ -26,8 +26,8 @@ fn main() -> ! {
     // be sure to wait a few  seconds before the reset pin is configured as gpio output
     delay.delay_ms(1000);
 
-    let pins = gpioa::split();
-    let pa0 = pins.pa0;
+    let gpio_a = GpioA::init(peripherals.gpio0);
+    let pa0 = gpio_a.pa0;
     pa0.pin_mode(PinMode::Output);
 
     info!("Ready for takeoff");

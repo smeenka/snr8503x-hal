@@ -1,6 +1,5 @@
+use crate::gpio::{AfMode, Pin, PinMode, PullMode};
 use crate::timer::TimerClkDiv;
-use crate::gpio::{Pin, PinMode, AfMode, PullMode};   
-
 
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Clone, PartialEq)]
@@ -12,7 +11,6 @@ pub struct Config {
     pub(crate) deadzone_n: u16,
     pub(crate) stop: Option<Pin>,
 }
-
 
 impl Config {
     pub fn clk_div(mut self, div: TimerClkDiv) -> Self {
@@ -33,24 +31,24 @@ impl Config {
         self
     }
     pub fn khz_1(mut self) -> Self {
-        self.clk_div =  TimerClkDiv::Div1;
-        self.threshold0 =  47_999;
+        self.clk_div = TimerClkDiv::Div1;
+        self.threshold0 = 47_999;
         self
     }
     pub fn khz_24(mut self) -> Self {
-        self.clk_div =  TimerClkDiv::Div1;
-        self.threshold0 =  1_999;
+        self.clk_div = TimerClkDiv::Div1;
+        self.threshold0 = 1_999;
         self
     }
-    pub fn pins6(self, ul: Pin, uh: Pin, vl:Pin, vh:Pin, wl:Pin, wh: Pin)-> Self {
-        let pins = [ul,uh,vl,vh,wl,wh];
+    pub fn pins6(self, ul: Pin, uh: Pin, vl: Pin, vh: Pin, wl: Pin, wh: Pin) -> Self {
+        let pins = [ul, uh, vl, vh, wl, wh];
         for pin in pins {
             pin.pin_mode(PinMode::Output);
             pin.af_function(AfMode::McPwm);
         }
         self
     }
-    pub fn stop_pin(mut self, stop:Pin) -> Self{
+    pub fn stop_pin(mut self, stop: Pin) -> Self {
         stop.pin_mode(PinMode::Input);
         stop.pull_mode(PullMode::PullUp);
         stop.af_function(AfMode::McPwm);
@@ -67,8 +65,8 @@ impl Default for Config {
             threshold0: 1_999,
             threshold1: 1_999,
             deadzone_p: 50,
-            deadzone_n: 50,  // for a base clock of 48 Mhz (20 ns) this is about 1 us
-            stop:None
-         }
+            deadzone_n: 50, // for a base clock of 48 Mhz (20 ns) this is about 1 us
+            stop: None,
+        }
     }
 }

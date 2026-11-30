@@ -21,7 +21,7 @@ mod app {
     use nb::block;
     use rtic_monotonics::fugit::{Rate, RateExtU32};
     use rtic_sync::{channel::*, make_channel};
-    use snr8503x_hal::gpio::{Pin, PinMode, gpioa, gpiob};
+    use snr8503x_hal::gpio::{GpioA, GpioB, Pin, PinMode};
     use snr8503x_hal::serial::Event;
     use snr8503x_hal::serial::{self, Serial, SerialTx};
     use snr8503x_hal::system::{System, SystemDev};
@@ -59,13 +59,14 @@ mod app {
         Mono::start(cx.core.SYST, 48_000_000);
 
         info!("rtic_timer01");
-        let pinsa = gpioa::split();
-        let led = pinsa.pa0;
-        led.pin_mode(PinMode::Output);
-        let pinsb = gpiob::split();
+        let gpioa = GpioA::init(cx.device.gpio0);
+        let gpiob = GpioB::init(cx.device.gpio1);
 
-        let config = serial::Config::default().baudrate(114700); // clock frequency is 49 mhz 2% too fast
-        let serial = Serial::init(cx.device.uart0, pinsb.pb7, pinsb.pb6, config);
+        let led = gpioa.pa0;
+        led.pin_mode(PinMode::Output);
+
+        let config = serial::Config::default().baudrate(115200);
+        let serial = Serial::init(cx.device.uart0, gpiob.pb7, gpiob.pb6, config);
 
         let mut tx0 = serial.split_tx();
         let mut tx1 = serial.split_tx();

@@ -23,7 +23,7 @@ mod app {
     use rtic_sync::{channel::*, make_channel};
     use snr8503x_hal::adc::{self, Adc, AnalogSrc, RegisterBits, TriggerMode};
     use snr8503x_hal::gpio;
-    use snr8503x_hal::gpio::{Pin, PinMode, gpioa, gpiob};
+    use snr8503x_hal::gpio::{GpioA, GpioB, Pin, PinMode};
     use snr8503x_hal::serial::Event;
     use snr8503x_hal::serial::{self, Serial, SerialTx};
     use snr8503x_hal::system::{System, SystemDev};
@@ -60,20 +60,21 @@ mod app {
         Mono::start(cx.core.SYST, 48_000_000);
 
         info!("rtic_analog");
-        let pinsa = gpioa::split();
-        let led = pinsa.pa0;
+        let gpioa = GpioA::init(cx.device.gpio0);
+        let gpiob = GpioB::init(cx.device.gpio1);
+
+        let led = gpioa.pa0;
         led.pin_mode(PinMode::Output);
-        let pinsb = gpiob::split();
 
         let config = serial::Config::default().baudrate(114700); // clock frequency is 49 mhz 2% too fast
-        let serial = Serial::init(cx.device.uart0, pinsb.pb7, pinsb.pb6, config);
+        let serial = Serial::init(cx.device.uart0, gpiob.pb7, gpiob.pb6, config);
         let mut tx0 = serial.split_tx();
         let mut tx1 = serial.split_tx();
 
         writeln!(&mut tx0, "Testing ADC channels \r").unwrap();
 
         let config = timer::Config::default().khz_1();
-        let timer0 = Timer0::timer0(cx.device.timer0, config);
+        let timer0 = Timer0::init(cx.device.timer0, config);
         timer0.listen(TimerEvent::OverZero);
 
         let adc = Adc::init(cx.device.adc, adc::Config::default());
@@ -102,7 +103,6 @@ mod app {
             },
         )
     }
-
     #[task(local = [led ])]
     async fn blink_task(mut cx: blink_task::Context) {
         let mut count = 0;

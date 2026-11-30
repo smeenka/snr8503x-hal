@@ -17,7 +17,6 @@ pub struct Config {
     pub(crate) threshold: u32,
 }
 
-
 impl Config {
     pub fn clock_div(mut self, d: HallClockDiv) -> Self {
         self.clock_div = d;
@@ -43,7 +42,7 @@ impl Default for Config {
     fn default() -> Config {
         Config {
             clock_div: HallClockDiv::Div1,
-            filter_width: 5000,  // with a clock of 48 Hhz, this is a filter width of 5000/48_000_000 = 104 us.
+            filter_width: 5000, // with a clock of 48 Hhz, this is a filter width of 5000/48_000_000 = 104 us.
             filter_7_5: true,
             threshold: 48_000_000, // after 1 second detect motor stall
         }

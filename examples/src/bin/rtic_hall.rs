@@ -20,7 +20,7 @@ mod app {
     use super::*;
     use rtic_monotonics::fugit::{Rate, RateExtU32};
     use snr8503_pac::hall;
-    use snr8503x_hal::gpio::{Pin, PinMode, gpioa, gpiob};
+    use snr8503x_hal::gpio::{GpioA, GpioB, Pin, PinMode};
     use snr8503x_hal::hall_sensor::HallEvent;
     use snr8503x_hal::hall_sensor::{self, HallConfigBit, HallSensor};
     use snr8503x_hal::serial::{self, Serial, SerialTx};
@@ -53,13 +53,14 @@ mod app {
         Mono::start(cx.core.SYST, 48_000_000);
 
         info!("rtic_hall test");
-        let pinsa = gpioa::split();
-        let led = pinsa.pa0;
+        let gpioa = GpioA::init(cx.device.gpio0);
+        let gpiob = GpioB::init(cx.device.gpio1);
+
+        let led = gpioa.pa0;
         led.pin_mode(PinMode::Output);
-        let pinsb = gpiob::split();
 
         let config = serial::Config::default().baudrate(114700); // clock frequency is 49 mhz 2% too fast
-        let serial = Serial::init(cx.device.uart0, pinsb.pb7, pinsb.pb6, config);
+        let serial = Serial::init(cx.device.uart0, gpiob.pb7, gpiob.pb6, config);
 
         let mut tx = serial.split_tx();
         let mut tx1 = serial.split_tx();
@@ -69,8 +70,7 @@ mod app {
         let config = hall_sensor::Config::default()
             .filter_width(1000)
             .filter_7_5(true);
-        let mut hall =
-            HallSensor::init(cx.device.hall, pinsa.pa4, pinsa.pa5, pinsa.pa6, config);
+        let mut hall = HallSensor::init(cx.device.hall, gpioa.pa4, gpioa.pa5, gpioa.pa6, config);
         hall.set_config_bit(HallConfigBit::ChangeIe);
         hall.set_config_bit(HallConfigBit::OverflowIe);
 

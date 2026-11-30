@@ -10,7 +10,7 @@ pub use hall_sensor::HallSensor;
 pub enum HallEvent {
     Software = 1 << 18,
     Overflow = 1 << 17,
-    Change   = 1 << 16,
+    Change = 1 << 16,
 }
 
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
@@ -25,4 +25,3 @@ pub enum HallConfigBit {
     Enable = 1 << 24,
     Filter75 = 1 << 20,
 }
-

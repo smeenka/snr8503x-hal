@@ -19,7 +19,7 @@ systick_monotonic!(Mono, 1000);
 mod app {
     use super::*;
     use rtic_monotonics::fugit::{Rate, RateExtU32};
-    use snr8503x_hal::gpio::{Pin, PinMode, gpioa, gpiob};
+    use snr8503x_hal::gpio::{GpioA, GpioB, Pin, PinMode};
     use snr8503x_hal::serial::{Config, Serial, SerialTx};
     use snr8503x_hal::system::{System, SystemDev};
     use snr8503x_hal::watchdog::Watchdog;
@@ -50,14 +50,13 @@ mod app {
         Mono::start(cx.core.SYST, 48_000_000);
 
         info!("rtic_serial");
-
-        let pinsa = gpioa::split();
-        let led = pinsa.pa0;
+        let gpioa = GpioA::init(cx.device.gpio0);
+        let gpiob = GpioB::init(cx.device.gpio1);
+        let led = gpioa.pa0;
         led.pin_mode(PinMode::Output);
-        let pinsb = gpiob::split();
 
-        let config = Config::default().baudrate(114700); // clock frequency is 49 mhz 2% too fast
-        let mut serial = Serial::init(cx.device.uart0, pinsb.pb7, pinsb.pb6, config);
+        let config = Config::default().baudrate(115200);
+        let mut serial = Serial::init(cx.device.uart0, gpiob.pb7, gpiob.pb6, config);
         let mut tx = serial.split_tx();
         writeln!(&mut serial, "Starting serial Rx test\r").unwrap();
         writeln!(&mut tx, "Starting serial Rx test, now via tx \r").unwrap();
@@ -68,7 +67,7 @@ mod app {
         (Shared {}, Local { led, serial, tx })
     }
 
-    #[task(local = [led ])] 
+    #[task(local = [led ])]
     async fn task_blink(mut cx: task_blink::Context) {
         let mut count = 0;
         let mut instant = Mono::now();

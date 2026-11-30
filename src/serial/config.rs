@@ -3,26 +3,24 @@
 #[repr(u32)]
 pub enum WordLength {
     Bits8 = 0b0,
-    Bits9 = 0b1
+    Bits9 = 0b1,
 }
 
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Clone, Debug, PartialEq)]
 #[repr(u32)]
 pub enum Parity {
-    ParityNone  = 0b00000,
-    ParityEven  = 0b10000,
-    ParityOdd   = 0b11000,
+    ParityNone = 0b00000,
+    ParityEven = 0b10000,
+    ParityOdd = 0b11000,
 }
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Clone, Debug, PartialEq)]
 #[repr(u32)]
 pub enum BitOrder {
-    LsbFirst  = 0b000,
-    MsbFirst  = 0b100,
+    LsbFirst = 0b000,
+    MsbFirst = 0b100,
 }
-
-
 
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Clone, PartialEq)]
@@ -46,7 +44,6 @@ pub struct Config {
     pub(crate) bitorder: BitOrder,
     pub(crate) stopbits: StopBits,
 }
-
 
 impl Config {
     pub fn baudrate(mut self, b: u32) -> Self {
@@ -80,7 +77,7 @@ impl Default for Config {
             wordlength: WordLength::Bits8,
             parity: Parity::ParityNone,
             stopbits: StopBits::Stop1,
-            bitorder:BitOrder::LsbFirst,
+            bitorder: BitOrder::LsbFirst,
         }
     }
 }

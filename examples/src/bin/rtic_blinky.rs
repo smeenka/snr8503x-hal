@@ -14,7 +14,7 @@ mod app {
     use super::*;
     use cortex_m_rt::exception;
     use defmt::info;
-    use snr8503x_hal::gpio::{Pin, PinMode, gpioa};
+    use snr8503x_hal::gpio::{GpioA, Pin, PinMode};
     use snr8503x_hal::system::System;
     use snr8503x_hal::watchdog::Watchdog;
 
@@ -37,8 +37,8 @@ mod app {
         // switch off watchdog
         let watchdog = Watchdog::init(cx.device.aon);
 
-        let pins = gpioa::split();
-        let led = pins.pa0;
+        let gpioa = GpioA::init(cx.device.gpio0);
+        let led = gpioa.pa0;
         led.pin_mode(PinMode::Output);
 
         info!("rtic_blinky");

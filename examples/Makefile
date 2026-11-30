@@ -5,7 +5,7 @@
 # Build directories
 # -----------------------------------------------------------------------------
 BUILD_DIR := target
-BINARY   := rtic_timer01
+BINARY?   := enter_from_command_line_as env_var
 
 # ----------------------------------------------------------
 # Flashing (OpenOCD)
@@ -82,7 +82,7 @@ gdbserver:
 	$(OPENOCD) $(OPENOCD_FLAGS)
 
 help:
-	@echo "make flash      - flash $(BINARY).hex via OpenOCD + SWD (OPENOCD_INTERFACE=$(OPENOCD_INTERFACE))"
+	@echo "BINARY=your_binary make flash      - flash $(BINARY).hex via OpenOCD + SWD (OPENOCD_INTERFACE=$(OPENOCD_INTERFACE))"
 	@echo "make backup     - dump the IC's existing firmware to \$$(READBACK_BIN)"
 	@echo "make restore    - restore the IC's backup firmware from \$$(READBACK_BIN)"
 	@echo "make verify     - compare the IC's current flash against $(TARGET).hex"
@@ -91,7 +91,4 @@ help:
 
 -include $(DEPS)
 
-blinky: flash
-	@echo "Building and flashing binary blinky"
-	BINARY=blinky
 	

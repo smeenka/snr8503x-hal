@@ -21,7 +21,7 @@ mod app {
     use nb::block;
     use rtic_monotonics::fugit::{Rate, RateExtU32};
     use rtic_sync::{channel::*, make_channel};
-    use snr8503x_hal::gpio::{Pin, PinMode, gpioa, gpiob};
+    use snr8503x_hal::gpio::{GpioA, GpioB, Pin, PinMode};
     use snr8503x_hal::motor::{self, Config, Motor, MotorEvent};
     use snr8503x_hal::serial::Event;
     use snr8503x_hal::serial::{self, Serial, SerialTx};
@@ -66,13 +66,13 @@ mod app {
 
         info!("rtic_motor_basic");
 
-        let pinsa = gpioa::split();
-        let led = pinsa.pa0;
+        let gpioa = GpioA::init(cx.device.gpio0);
+        let led = gpioa.pa0;
         led.pin_mode(PinMode::Output);
-        let pinsb = gpiob::split();
+        let gpiob = GpioB::init(cx.device.gpio1);
 
         let config = serial::Config::default().baudrate(114700); // clock frequency is 49 mhz 2% too fast
-        let serial = Serial::init(cx.device.uart0, pinsb.pb7, pinsb.pb6, config);
+        let serial = Serial::init(cx.device.uart0, gpiob.pb7, gpiob.pb6, config);
 
         // Configure P0.0 as Output, reset is not available anymore
         let mut tx0 = serial.split_tx();
@@ -82,15 +82,17 @@ mod app {
         writeln!(&mut tx0, "Starting rtic_motor_basic test\r").unwrap();
 
         let config = timer::Config::default().khz_5();
-        let timer0 = Timer0::timer0(cx.device.timer0, config);
+        let timer0 = Timer0::init(cx.device.timer0, config);
         timer0.listen(TimerEvent::OverZero);
 
         let config = timer::Config::default().khz_5();
-        let timer1 = Timer1::timer1(cx.device.timer1, config);
+        let timer1 = Timer1::init(cx.device.timer1, config);
         timer1.listen(TimerEvent::OverZero);
 
-        let config = motor::Config::default().khz_24().pins6(pinsa.pa10, pinsa.pa11, pinsa.pa12, pinsa.pa13, pinsa.pa14, pinsa.pa15);
-        
+        let config = motor::Config::default().khz_24().pins6(
+            gpioa.pa10, gpioa.pa11, gpioa.pa12, gpioa.pa13, gpioa.pa14, gpioa.pa15,
+        );
+
         let motor = Motor::init(cx.device.mcpwm, config);
         motor.listen0(MotorEvent::T0);
 
