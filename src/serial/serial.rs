@@ -127,8 +127,8 @@ impl Serial {
         // wait until txdone interrupt flag is set
         while self.uart.uart_if().read().bits() & mask != mask {}
         self.uart.uart_if().write(|w| unsafe { w.bits(mask) });
-        // wait half a bit time on 115200 baud, to compensate for the baudrate variations
-        cortex_m::asm::delay(24);
+        // wait 1 us  (10% of  bit time on 115200 baud), to compensate for the clock error of the chip
+        cortex_m::asm::delay(48);
         Ok(())
     }
 

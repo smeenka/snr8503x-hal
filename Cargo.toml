@@ -1,8 +1,11 @@
 [package]
 name = "snr8503x-hal"
+authors = ["asmeenk12@gmail.com"]
 version = "0.1.0"
+description = "Peripheral access API for LKS32MC03x microcontroller as found on the snr8503 blcd driver board"
+keywords = ["arm", "cortex-m", "snr8503x-hal", "hal", "LKS32MC03x"]
 edition = "2024"
-
+license = "MIT OR Apache-2.0"
 
 [dependencies]
 cortex-m = { version = "0.7.7", features = ["critical-section-single-core"] }

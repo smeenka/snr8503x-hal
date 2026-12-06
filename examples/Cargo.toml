@@ -1,8 +1,10 @@
 [package]
 name = "snr8503x-examples"
 version = "0.1.0"
+authors = ["asmeenk12@gmail.com"]
+description = "Test binaries for the snr8503-hal"
+keywords = ["arm", "cortex-m", "snr8503x-hal", "hal", "test"]
 edition = "2024"
-
 
 [dependencies]
 cortex-m = { version = "0.7.7", features = ["critical-section-single-core"] }
