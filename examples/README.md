@@ -41,16 +41,21 @@ The default firmware of the board will disable the debug interface, just after r
 And the code is read and write protected.
 
 The write protection can be bypassed by a  mass erase of the chip:
+
     > Edit file openocd-snr8503/tcl/target/snr8503x.cfg and set the adapter speed to 5
     > Keep the  board in reset with a resistor of about 1K, from ground to the led pin, with the D5 annotation
     > Repeat until mass erase is succesfull:
-    >   Keep the board in reset with the resistor and power cycle the board( led will stay on)
-    >   run make erase and release the reset at the almost the same time.
-    >   do not forget to eat and sleep, during this loop
-    > 
+        > Keep the board in reset with the resistor and power cycle the board( led will stay on)
+        > run make erase and release the reset at the almost the same time.
+        > if hungry: 
+            eat
+        > if sleepy: 
+            sleep        
+         
     
 For programming a binary in the chip the adaptor speed should be set to 100.
 
-Each binary in this directory will keep the debug interface active. But it will disable the reset interface, 
-to be able to control the onboard led.
+Each binary in this directory will keep the debug interface active, so programming should be easy. But it will disable the reset interface, to be able to control the onboard led.
+
+
 

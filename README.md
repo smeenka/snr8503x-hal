@@ -46,5 +46,7 @@ With 2% clock error, a serie of 10 bytes does have already 20& clock error, whic
 Note that one cannot solve this error with 2 stop bits, instead of one. The problem stays the same.
 
 The serial in hal will add 1 us of time after each send byte (10 % of baudrate) to compensate for the clock error.
+
 For reliable receiving, the master computer should also add a few us time after each send byte. 
+
 A different approach is measuring the actual bit time with an ossciloscope or logiscope, and correct the baudrate, until the measured baudrate is exact.
