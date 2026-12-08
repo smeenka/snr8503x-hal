@@ -17,12 +17,16 @@ impl Config {
         self.clk_div = div;
         self
     }
+    /// Set the threshold for timer0. Note that the hardware does add 1 to the value
+    /// So the value given her is substracted with 1 
     pub fn threshold0(mut self, threshold: u16) -> Self {
-        self.threshold0 = threshold;
+        self.threshold0 = if threshold > 0 {threshold -1} else {0};
         self
     }
+    /// Set the threshold for timer1. Note that the hardware does add 1 to the value
+    /// So the value given her is substracted with 1 
     pub fn threshold1(mut self, threshold: u16) -> Self {
-        self.threshold1 = threshold;
+        self.threshold1 = if threshold > 0 {threshold -1} else {0};
         self
     }
     pub fn deadzone(mut self, dzn: u16, dzp: u16) -> Self {
@@ -30,9 +34,10 @@ impl Config {
         self.deadzone_p = dzp;
         self
     }
+    /// Prescaler to 2, reload value to 24_000. Reload value should fit in i16!
     pub fn khz_1(mut self) -> Self {
-        self.clk_div = TimerClkDiv::Div1;
-        self.threshold0 = 47_999;
+        self.clk_div = TimerClkDiv::Div2;
+        self.threshold0 = 23_999;
         self
     }
     pub fn khz_24(mut self) -> Self {
